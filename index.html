@@ -2,7 +2,7 @@
 <html lang="en" class="dark scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-CIHkZlU3LGQ+o37JWybhzdB4j9JNWYNMum7IJVepiNI=' 'sha256-ZgFSwFvNncQELAfp5YLPaug8vjwH4ThR8b6XzcStKaM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-ZgFSwFvNncQELAfp5YLPaug8vjwH4ThR8b6XzcStKaM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -119,16 +119,16 @@
     .display, .section h2, .hero h1, footer .footer-cta { font-family: var(--font-display); }
     .section h2 { font-size: clamp(2.1rem,4.4vw,3.6rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
     .lede { color: var(--muted); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.75; max-width: 38rem; }
-    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    .eyebrow-dot { width: .45rem; height: .45rem; border-radius: 999px; background: var(--dot); box-shadow: 0 0 0 4px rgba(245,200,92,.2); }
-    .icon { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow-dot { width: .5rem; height: .5rem; border-radius: 999px; background: var(--dot); box-shadow: 0 0 0 4px rgba(245,200,92,.2); }
+    .icon { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .icon-tile { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: .8rem; background: var(--tile-bg); color: var(--accent); box-shadow: inset 0 0 0 1px var(--tile-ring); }
-    .icon-tile .icon { width: 1.35rem; height: 1.35rem; stroke-width: 1.7; }
+    .icon-tile .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.7; }
     .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--card-shadow); transition: border-color .2s ease, background-color .2s ease; }
     @media (hover: hover) and (pointer: fine) { .card:hover { border-color: var(--line-2); } }
 
     /* Buttons */
-    .pill { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .55rem; border-radius: .8rem; padding: .8rem 1.35rem; font-size: .92rem; font-weight: 600; transition-property: scale, background-color, border-color, box-shadow, filter; transition-duration: .18s; transition-timing-function: var(--ease-out); }
+    .pill { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem; border-radius: .8rem; padding: .75rem 1.25rem; font-size: .92rem; font-weight: 600; transition-property: scale, background-color, border-color, box-shadow, filter; transition-duration: .18s; transition-timing-function: var(--ease-out); }
     .pill:active { scale: .97; }
     .pill-brand { color: var(--on-gold); background: var(--gold); box-shadow: 0 8px 22px -10px rgba(190,140,30,.8), inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(16,28,53,.08); }
     .pill-light { background: #fff; color: #111; }
@@ -139,13 +139,13 @@
     /* ---------- Header ---------- */
     .site-header { position: sticky; top: 0; background: var(--header-bg); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); color: var(--text); border-bottom: 1px solid transparent; transition: border-color .25s ease, background-color .25s ease; }
     .site-header.is-scrolled { border-bottom-color: var(--line); background: var(--header-bg-2); }
-    .site-header nav { max-width: 78rem; margin: 0 auto; padding: .85rem 1.5rem; }
+    .site-header nav { max-width: 78rem; margin: 0 auto; padding: .75rem 1.5rem; }
     .nav-link { color: var(--nav); position: relative; padding-block: .5rem; transition: color .15s ease; }
     @media (hover: hover) and (pointer: fine) { .nav-link:hover { color: var(--text); } }
     .brand-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .7rem; background: var(--gold); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px -8px rgba(190,140,30,.9); }
-    .brand-mark .icon { width: 1.2rem; height: 1.2rem; stroke: var(--on-gold); stroke-width: 2.4; }
+    .brand-mark .icon { width: 1.25rem; height: 1.25rem; stroke: var(--on-gold); stroke-width: 2.4; }
     .brand-dot { color: var(--brand-dot); }
-    .menu-btn { border: 1px solid var(--line-2); border-radius: 999px; padding: .6rem 1.1rem; min-height: 2.75rem; font-size: .875rem; font-weight: 500; }
+    .menu-btn { border: 1px solid var(--line-2); border-radius: 999px; padding: .5rem 1rem; min-height: 2.75rem; font-size: .875rem; font-weight: 500; }
     .mobile-menu { max-width: none; max-height: none; width: 100%; height: 100%; padding: 2rem; background: var(--page); color: var(--text); }
     .mobile-menu::backdrop { background: var(--page); }
     .mobile-menu a { display: block; font-family: var(--font-display); font-size: clamp(1.75rem,7vw,2.75rem); font-weight: 700; letter-spacing: -.03em; margin: 1.25rem 0; }
@@ -161,38 +161,26 @@
     .hero-copy { max-width: 33rem; margin-top: 1.5rem; color: var(--muted-strong); font-size: clamp(1.02rem,1.5vw,1.18rem); line-height: 1.7; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
     .eg { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.75rem; font-size: .8rem; color: var(--faint); }
-    .eg .tag { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--fill); color: var(--muted); }
-    .demo-note { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; color: var(--faint); background: var(--fill); }
+    .eg .tag { padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--fill); color: var(--muted); }
+    .demo-note { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; color: var(--faint); background: var(--fill); }
 
     .hero-visual { position: relative; max-width: 31rem; width: 100%; margin-inline: auto; padding: 1.5rem 1rem; }
     .hero-visual::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,200,92,.22), transparent); filter: blur(30px); }
     .voucher-wrap { filter: drop-shadow(0 30px 38px var(--voucher-shadow)); rotate: -2.5deg; perspective: 900px; }
     .certificate { position: relative; border-radius: .75rem; overflow: hidden; background: #FBF7EC; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
     .certificate svg { display: block; width: 100%; height: auto; }
-    .chip { position: absolute; display: flex; align-items: center; gap: .65rem; padding: .6rem .9rem .6rem .65rem; border-radius: 1rem; background: rgba(19,29,48,.92); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 30px -8px rgba(0,0,0,.65); font-size: .78rem; line-height: 1.25; animation: float 6s ease-in-out infinite; }
+    .chip { position: absolute; display: flex; align-items: center; gap: .75rem; padding: .5rem 1rem .5rem .75rem; border-radius: 1rem; background: rgba(19,29,48,.92); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 30px -8px rgba(0,0,0,.65); font-size: .78rem; line-height: 1.25; }
     .chip strong { display: block; font-size: .82rem; }
     .chip span.sub { color: var(--muted); font-size: .72rem; }
-    .chip-a { top: -2.1rem; right: -.5rem; }
-    .chip-b { bottom: -1.1rem; left: -1.6rem; animation-delay: -3s; min-width: 11.5rem; }
+    .chip-a { top: -2rem; right: -.5rem; }
+    .chip-b { bottom: -1rem; left: -1.5rem; min-width: 11.5rem; }
     .chip .icon-tile { width: 2rem; height: 2rem; border-radius: .6rem; }
-    .chip .icon-tile .icon { width: 1.05rem; height: 1.05rem; }
+    .chip .icon-tile .icon { width: 1rem; height: 1rem; }
     .chip-ok .icon-tile { background: rgba(245,200,92,.12); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(245,200,92,.3); }
-    .seg { display: flex; gap: .25rem; margin-top: .4rem; }
-    .seg i { height: .28rem; flex: 1; border-radius: 99px; background: rgba(255,255,255,.14); }
+    .seg { display: flex; gap: .25rem; margin-top: .5rem; }
+    .seg i { height: .25rem; flex: 1; border-radius: 99px; background: rgba(255,255,255,.14); }
     .seg i.on { background: var(--gold); }
-    @media (max-width: 639px) { .chip-b { bottom: -1.3rem; left: .25rem; } .chip-a { right: 0; } }
-    @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-
-    /* ---------- Trust strip ---------- */
-    .trust { border-block: 1px solid var(--line); background: var(--bg-2); }
-    .trust-grid { max-width: 76rem; margin-inline: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-    @media (min-width: 900px) { .trust-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
-    .trust-item { display: flex; align-items: center; gap: .85rem; padding: 1.25rem 1.5rem; font-size: .85rem; line-height: 1.4; color: var(--muted); border-left: 1px solid var(--line); }
-    @media (max-width: 519px) { .trust-grid { grid-template-columns: 1fr; } .trust-item { border-left: 0 !important; padding: 1rem 1.5rem; } .trust-item + .trust-item { border-top: 1px solid var(--line); } }
-    .trust-item:nth-child(odd) { border-left: 0; }
-    @media (min-width: 900px) { .trust-item:nth-child(odd) { border-left: 1px solid var(--line); } .trust-item:first-child { border-left: 0; } }
-    .trust-item strong { display: block; color: var(--text); font-weight: 600; font-size: .92rem; font-variant-numeric: tabular-nums; }
-    .trust-item .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); stroke-width: 1.8; }
+    @media (max-width: 639px) { .chip-b { bottom: -1.25rem; left: .25rem; } .chip-a { right: 0; } }
 
     /* ---------- Mission ---------- */
     .mission-grid { display: grid; gap: 3rem; align-items: center; }
@@ -209,12 +197,12 @@
     .process-row { position: relative; padding: 1.5rem; overflow: visible; }
     .process-row .num { position: absolute; top: 1rem; right: 1.25rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--num); font-variant-numeric: tabular-nums; }
     .process-row h3 { margin-top: 1.5rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; letter-spacing: -.015em; }
-    .process-row p { color: var(--muted); line-height: 1.7; margin-top: .65rem; font-size: .92rem; }
+    .process-row p { color: var(--muted); line-height: 1.7; margin-top: .75rem; font-size: .92rem; }
 
     /* ---------- Rules ---------- */
     .rules-grid { display: grid; gap: 3rem; }
     @media (min-width: 1024px) { .rules-grid { grid-template-columns: .9fr 1.1fr; gap: 5rem; } .rules-grid > div:first-child { position: sticky; top: 7rem; align-self: start; } }
-    .rule { display: flex; gap: 1.1rem; padding: 1.5rem; }
+    .rule { display: flex; gap: 1rem; padding: 1.5rem; }
     .rule h3 { font-weight: 700; font-size: 1.05rem; }
     .rule p { margin-top: .5rem; color: var(--muted); font-size: .94rem; line-height: 1.7; }
 
@@ -243,7 +231,7 @@
     @media (min-width: 900px) { .faq-inner { grid-template-columns: 1fr 1.4fr; gap: 5rem; } }
     .faq-list { border-top: 1px solid var(--line); }
     .faq details { border-bottom: 1px solid var(--line); }
-    .faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 1.1rem 0; cursor: pointer; font-weight: 600; font-size: 1.02rem; transition: color .15s ease; }
+    .faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 1rem 0; cursor: pointer; font-weight: 600; font-size: 1.02rem; transition: color .15s ease; }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after { content: ""; flex: none; width: 1.75rem; height: 1.75rem; background: no-repeat center / 1.2rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C85C' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); transition: rotate .25s var(--ease-out), background-color .2s ease; }
     .faq details[open] summary::after { rotate: 180deg; }
@@ -264,7 +252,7 @@
     .footer-band { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.75rem; padding: clamp(2rem,5vw,3.5rem); background: radial-gradient(34rem 18rem at 90% 0%, rgba(245,200,92,.16), transparent 65%), linear-gradient(135deg,#16233C,#131D30); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
     footer .footer-cta { max-width: 16ch; font-size: clamp(2.1rem,4.4vw,3.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; color: white; text-wrap: balance; }
     footer a, footer #open-admin { transition: color .15s ease; }
-    footer .grid a:not(.flex), footer #open-admin { display: inline-block; padding-block: .3rem; }
+    footer .grid a:not(.flex), footer #open-admin { display: inline-block; padding-block: .25rem; }
 
     /* ---------- Theme toggle + light-mode adjustments ---------- */
     .theme-toggle { border: 1px solid var(--line-2); color: var(--text); transition-property: background-color, scale; transition-duration: .15s; }
@@ -303,8 +291,6 @@
       background: linear-gradient(125deg, var(--sheen-1) 0%, transparent 34%, transparent 66%, var(--sheen-2) 100%);
     }
     #grant-form { background: var(--glass-strong); }
-    .trust { background: transparent; border: 0; padding: 0 1.5rem; margin-top: -2.75rem; position: relative; z-index: 2; }
-    .trust-grid { border-radius: 1.5rem; overflow: hidden; }
     .section-alt { background: var(--alt-bg); }
     .faq-list { border-top: 0; display: grid; gap: .75rem; }
     .faq details { border-radius: 1.1rem; padding-inline: 1.25rem; }
@@ -313,7 +299,7 @@
     /* Floating glass navigation */
     .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; padding: .75rem 1rem 0; }
     .site-header.is-scrolled { background: transparent; }
-    .site-header > nav { max-width: 76rem; margin: 0 auto; padding: .5rem .55rem .5rem 1.1rem; border-radius: 999px; transition: background-color .25s ease; }
+    .site-header > nav { max-width: 76rem; margin: 0 auto; padding: .5rem .5rem .5rem 1rem; border-radius: 999px; transition: background-color .25s ease; }
     .site-header.is-scrolled > nav { background: var(--glass-strong); }
     .nav-apply { border-radius: 999px; }
     .site-header .wordmark, .nav-link, .nav-apply, .menu-btn { white-space: nowrap; }
@@ -323,8 +309,8 @@
       background: var(--glass-bg-2); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
       border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 20px -14px rgba(0,0,0,.4);
     }
-    .eyebrow { padding: .4rem .9rem; border-radius: 999px; width: fit-content; justify-self: start; }
-    .eg .tag { padding: .3rem .75rem; }
+    .eyebrow { padding: .5rem 1rem; border-radius: 999px; width: fit-content; justify-self: start; }
+    .eg .tag { padding: .25rem .75rem; }
     .chip { background: #131D30; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 30px -8px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18); }
 
     /* Glossy gold "gel" buttons */
@@ -337,21 +323,17 @@
     /* Italic emphasis word in headings + bold key phrases in body copy */
     .em { font-style: normal; font-weight: inherit; color: var(--accent); }
     .lede strong, .process-row p strong, .rule p strong { font-weight: 600; color: var(--text); }
-    /* Centred header for the process section */
-    #how-it-works .section-head { margin-inline: auto; justify-items: center; text-align: center; }
-    #how-it-works .eyebrow { justify-self: center; }
-    #how-it-works .lede { margin-inline: auto; }
     /* Dark pills with gradient text */
-    .badge { display: inline-flex; margin-top: 1.1rem; padding: .32rem .8rem; border-radius: 999px; background: #0E1628; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); font-size: .72rem; font-weight: 600; letter-spacing: .01em; }
+    .badge { display: inline-flex; margin-top: 1rem; padding: .25rem .75rem; border-radius: 999px; background: #0E1628; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); font-size: .72rem; font-weight: 600; letter-spacing: .01em; }
     .badge > span { background: linear-gradient(90deg,#F5C85C,#FFD9B0 50%,#C9B8FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
     /* Marquee of credential types with soft fade edges */
     .marquee { padding: 4.25rem 0 0; text-align: center; }
-    .marquee-label { margin-bottom: 1.4rem; padding-inline: 1.5rem; font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+    .marquee-label { margin-bottom: 1.5rem; padding-inline: 1.5rem; font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
     .marquee-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
     .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
     .marquee-set { display: flex; flex: none; gap: 3rem; padding-right: 3rem; margin: 0; list-style: none; }
-    .marquee-item { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; font-size: .98rem; font-weight: 600; color: var(--muted); }
-    .marquee-item .icon { width: 1.15rem; height: 1.15rem; color: var(--accent); stroke-width: 1.9; }
+    .marquee-item { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; font-size: .98rem; font-weight: 600; color: var(--muted); }
+    .marquee-item .icon { width: 1.25rem; height: 1.25rem; color: var(--accent); stroke-width: 1.9; }
     @keyframes marquee { to { transform: translateX(-50%); } }
     @media (hover: hover) and (pointer: fine) { .marquee-viewport:hover .marquee-track { animation-play-state: paused; } }
     /* Soft fade where the sponsor strip scrolls */
@@ -374,11 +356,10 @@
     .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--glare-o, 0); background: radial-gradient(14rem 11rem at var(--glare-x, 50%) var(--glare-y, 0%), rgba(255,255,255,.2), transparent 62%); }
     html[data-theme="light"] .tilt::after { background: radial-gradient(14rem 11rem at var(--glare-x, 50%) var(--glare-y, 0%), rgba(255,255,255,.75), transparent 62%); }
     .card .icon-tile { transition: scale .3s cubic-bezier(.34, 1.56, .64, 1); transform-origin: center; backface-visibility: hidden; }
-        @media (hover: hover) and (pointer: fine) { .card .icon-tile:hover { scale: 1.12; } .trust-item:hover .icon { scale: 1.25; } .marquee-item:hover { color: var(--text); } }
-    .trust-item .icon { transition: scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+        @media (hover: hover) and (pointer: fine) { .card .icon-tile:hover { scale: 1.12; } .marquee-item:hover { color: var(--text); } }
     .marquee-item { transition: color .2s ease; }
     /* Nav wayfinding underline */
-    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease-out); }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0rem; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease-out); }
     @media (hover: hover) and (pointer: fine) { .nav-link:hover::after { transform: scaleX(1); } }
     .nav-link[aria-current="true"]::after { transform: scaleX(1); }
     .nav-link[aria-current="true"] { color: var(--text); }
@@ -401,7 +382,7 @@
     .essay-meter i[data-level="near"] { background: #E8A13A; }
     .essay-meter i[data-level="over"] { background: #F87171; }
     /* Confetti */
-    .confetti-bit { position: absolute; width: .5rem; height: .8rem; border-radius: 2px; pointer-events: none; }
+    .confetti-bit { position: absolute; width: .5rem; height: .75rem; border-radius: 2px; pointer-events: none; }
     @media (prefers-reduced-motion: reduce) { .theme-toggle.spin .icon { animation: none; } }
 
     /* ---------- Apple-design refinements ---------- */
@@ -457,7 +438,7 @@
     a, button, summary, label, input, select, textarea { touch-action: manipulation; }
     dialog { overscroll-behavior: contain; }
     main:focus { outline: none; }
-    .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .7rem 1rem; border-radius: .75rem; background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: .9rem; translate: 0 -300%; transition: translate .15s ease-out; }
+    .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .75rem 1rem; border-radius: .75rem; background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: .9rem; translate: 0 -300%; transition: translate .15s ease-out; }
     .skip-link:focus-visible { translate: 0 0; }
     /* The step chip sits in front of the certificate, not behind it. */
     .hero-visual .chip { z-index: 2; }
@@ -473,7 +454,7 @@
       .site-header { padding-inline: .5rem; }
       .site-header > nav { gap: .5rem; padding-inline: .75rem; }
       .site-header .wordmark { font-size: 1rem; }
-      .menu-btn { padding-inline: .8rem; }
+      .menu-btn { padding-inline: .75rem; }
     }
     /* Theme switch: one soft cross-fade of the whole page. */
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: ease; }
@@ -493,6 +474,38 @@
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
     }
+
+
+    /* ---------- De-slop pass: flat surfaces, no glow or bounce, one bright moment (the primary button) ---------- */
+    .ambient { display: none; }
+    :root, html[data-theme="light"] { --hero-bg: none; --apply-bg: none; }
+    .hero-visual::before { display: none; }
+    /* Radii: controls 12px, the nav bar 16px; nothing is a capsule. */
+    .pill, .menu-btn, .nav-apply, #sponsors-prev, #sponsors-next { border-radius: .75rem; }
+    .site-header > nav { border-radius: 1rem; }
+    /* Flat gold, no gel highlight and no coloured shadow. */
+    .pill-brand, .brand-mark { background: var(--gold); box-shadow: 0 1px 2px rgba(16,28,53,.25); }
+    #apply button[type=submit] { background: var(--gold) !important; box-shadow: 0 1px 2px rgba(16,28,53,.25); }
+    @media (hover: hover) and (pointer: fine) { .pill-brand:hover, #apply button[type=submit]:hover { box-shadow: 0 1px 2px rgba(16,28,53,.25); filter: brightness(1.06); } }
+    /* Focus is a crisp ring, not a glow. */
+    #grant-form .field:focus { box-shadow: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* Labels read as sentence-case text, not tiny capitals. */
+    .eyebrow, .marquee-label { font-size: .875rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+    .eyebrow-dot, .eyebrow i { display: none; }
+    .marquee { text-align: left; }
+    .marquee-label { width: min(76rem, 100% - 3rem); margin-inline: auto; padding: 0; }
+    /* Accent colour is reserved for the primary action. */
+    .em { color: inherit; }
+    .badge > span { color: var(--muted); }
+    .marquee-item .icon { color: var(--muted); }
+    /* Icons sit on the page, not in tinted boxes. */
+    .icon-tile, .chip .icon-tile, .chip-ok .icon-tile { width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; color: var(--muted-strong); }
+    /* Hover: a small, smooth scale with no overshoot. */
+    .card .icon-tile { transition: scale .2s var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .card .icon-tile:hover { scale: 1.1; } .pill:hover { scale: 1.03; transition-timing-function: var(--ease-out); transition-duration: .18s; } }
+    /* Plain text where there were capsules. */
+    .eg, .demo-note { color: var(--muted); font-size: .875rem; }
+    .demo-note { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
     /* TEMP-THEME-TOGGLE */
     .temp-theme { position: fixed; right: 1rem; bottom: 1rem; z-index: 55; display: flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--header-bg-2); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
@@ -538,8 +551,7 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <div id="progress" aria-hidden="true"></div>
-  <div class="ambient" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-
+  
   <!-- Navigation -->
   <header class="site-header z-40">
     <nav
@@ -564,12 +576,12 @@
         <a href="#sponsors" class="nav-link hidden text-sm font-medium md:inline">Sponsors</a>
 
         <button id="mobile-menu-open" type="button" class="menu-btn md:hidden" aria-haspopup="dialog">Menu</button>
-        <a href="apply.html" class="nav-apply pill pill-brand hidden !min-h-0 !px-4 !py-2.5 !text-sm sm:inline-flex">Apply now</a>
+        <a href="apply.html" class="nav-apply pill pill-line hidden !min-h-0 !px-4 !py-2.5 !text-sm sm:inline-flex">Apply now</a>
       </div>
     </nav>
     <dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title">
       <div class="flex items-center justify-between"><p id="mobile-menu-title" class="eyebrow">The LevelUp Fund</p><button id="mobile-menu-close" type="button" class="menu-btn">Close</button></div>
-      <nav aria-label="Mobile navigation"><a href="#how-it-works">How it works ↗</a><a href="#rules">Grant details ↗</a><a href="team.html">Our team ↗</a><a href="#faq">FAQ ↗</a><a href="#sponsors">Sponsors ↗</a><a href="apply.html">Apply ↗</a></nav>
+      <nav aria-label="Mobile navigation"><a href="#how-it-works">How it works</a><a href="#rules">Grant details</a><a href="team.html">Our team</a><a href="#faq">FAQ</a><a href="#sponsors">Sponsors</a><a href="apply.html">Apply</a></nav>
     </dialog>
   </header>
 
@@ -579,13 +591,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div>
-          <h1 id="hero-title" data-hero>Your next step <span class="grad">starts here.</span></h1>
-          <p class="hero-copy" data-hero>Many certifications and credentials cost money. We cover the fees for eligible programs so students can take the next step without paying out of pocket.</p>
+          <h1 id="hero-title" data-hero>We pay for your certification.</h1>
+          <p class="hero-copy" data-hero>The LevelUp Fund covers exam and enrollment fees for eligible students. We pay the provider directly, so no cash changes hands.</p>
           <div class="hero-actions" data-hero>
             <a class="pill pill-brand" href="apply.html">Apply for a grant <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             <a class="pill pill-line" href="#how-it-works">How it works <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a>
           </div>
-          <p class="eg" data-hero><span>Could include:</span><span class="tag">Bloomberg Market Concepts</span><span class="tag">Coursera certificates</span><span class="tag">Industry exams</span></p>
+          <p class="eg" data-hero>Could include Bloomberg Market Concepts, Coursera certificates and industry exams.</p>
           <p class="demo-note" data-hero>Test mode · Submit sample information only.</p>
         </div>
 
@@ -666,16 +678,6 @@
       </div>
     </section>
 
-    <!-- Trust strip: facts from the grant guidelines -->
-    <section class="trust" aria-label="Fund at a glance">
-      <div class="trust-grid">
-        <div class="trust-item" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><div><strong>Paid directly, not cash</strong>Fees covered by the fund</div></div>
-        <div class="trust-item" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><div><strong>70 to 80% benchmark</strong>On practice tests for exams</div></div>
-        <div class="trust-item" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><div><strong>14-day results report</strong>Score report or certificate</div></div>
-        <div class="trust-item" data-reveal><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>501(c)(3) sponsored</strong>Hack Club Bank</div></div>
-      </div>
-    </section>
-
     <!-- Marquee: examples of what the fund can help cover -->
     <section class="marquee" aria-label="Examples of what the fund can help cover">
       <p class="marquee-label">Examples of what the fund can help cover</p>
@@ -692,7 +694,7 @@
       <div class="wrap mission-grid">
         <div data-reveal>
           <p class="eyebrow">About the fund</p>
-          <h2 class="mt-5">Skills deserve <em class="em">a chance.</em></h2>
+          <h2 class="mt-5">Cost shouldn't decide who gets certified.</h2>
           <p class="lede mt-6">A certification can make what you know visible. The LevelUp Fund exists so the fee doesn't stand in your way.</p>
           <p class="lede mt-4">We cover certifications and credentials students would otherwise pay for themselves, from industry exams to platform certificates like Bloomberg Market Concepts or Coursera.</p>
         </div>
@@ -703,7 +705,7 @@
             <svg viewBox="0 0 400 250" role="img" aria-label="Four rising steps from Study to Certified, with the fee step highlighted in gold as covered by the fund.">
               <defs>
                 <linearGradient id="stepFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--step-a)"/><stop offset="1" style="stop-color:var(--step-b)"/></linearGradient>
-                <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C85C"/><stop offset="1" stop-color="#F5C85C" stop-opacity=".55"/></linearGradient>
+                <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C85C"/><stop offset="1" stop-color="#F5C85C"/></linearGradient>
               </defs>
               <path d="M18 225h364" style="stroke:var(--line-2)"/>
               <rect x="22" y="170" width="84" height="55" rx="10" fill="url(#stepFill)" class="stair-step"/>
@@ -729,7 +731,7 @@
 
     <!-- How it works -->
     <section id="how-it-works" class="section section-alt scroll-mt-24"><div class="wrap">
-      <div class="section-head" data-reveal><p class="eyebrow">The path forward</p><h2>From ambition<br>to <em class="em">certified.</em></h2><p class="lede">How a grant works, from application to score report.</p></div>
+      <div class="section-head" data-reveal><p class="eyebrow">How it works</p><h2>Four steps from application to score report.</h2><p class="lede">Exam-based credentials add a practice test at step 2.</p></div>
       <div class="process-list">
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><h3><span class="sr-only">Step 1: </span>Apply &amp; verify</h3><p>Tell us about the certification or credential you want and why. We'll follow up about identity and, where relevant, testing-profile verification.</p><span class="badge"><span>Identity verification</span></span></article>
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3><span class="sr-only">Step 2: </span>Take a practice test</h3><p>For exam-based credentials, we'll send practice-test instructions and review your score. The benchmark is typically <strong>70 to 80%</strong>, depending on the exam.</p><span class="badge"><span>70 to 80% benchmark</span></span></article>
@@ -742,8 +744,8 @@
     <section id="rules" class="section scroll-mt-24">
       <div class="wrap rules-grid">
         <div data-reveal>
-          <p class="eyebrow">Clear expectations</p>
-          <h2 class="mt-5">What every grant <em class="em">requires.</em></h2>
+          <p class="eyebrow">Grant rules</p>
+          <h2 class="mt-5">What every grant requires.</h2>
           <p class="lede mt-6">Every grant follows the same rules.</p>
         </div>
 
@@ -767,7 +769,7 @@
     </section>
 
     <!-- Frequently asked questions -->
-    <section id="faq" class="faq section scroll-mt-24"><div class="faq-inner"><div data-reveal><p class="eyebrow">The details</p><h2 class="mt-5">Frequently asked<br><em class="em">questions.</em></h2></div><div class="faq-list" data-reveal>
+    <section id="faq" class="faq section scroll-mt-24"><div class="faq-inner"><div data-reveal><p class="eyebrow">FAQ</p><h2 class="mt-5">Frequently asked questions.</h2></div><div class="faq-list" data-reveal>
       <details><summary>What does the fund help cover?</summary><p>The fund is intended to cover eligible certification and credentialing fees that students would otherwise pay for themselves, such as industry exams or platform certificates like Bloomberg Market Concepts and Coursera. Applications are subject to review and available funding.</p></details>
       <details><summary>What happens after I apply?</summary><p>The intended process includes a follow-up about verification and a practice test. This website is currently in test mode; use sample information only.</p></details>
       <details><summary>What if I need to change my exam or start date?</summary><p>Give at least 48 hours' notice and follow any additional requirements from your testing provider.</p></details>
@@ -783,10 +785,10 @@
       <div class="wrap">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="eyebrow">Our supporters</p>
+            <p class="eyebrow">Sponsors</p>
 
             <h2 class="mt-4">
-              Thanks to our <span class="em">sponsors.</span>
+              Thanks to our sponsors.
             </h2>
 
             <p class="mt-3 text-slate-600 dark:text-slate-400">
@@ -1184,7 +1186,7 @@
       // Hero: staggered entrance on load, then the chips pop in.
       g.timeline({ defaults: { ease: "power3.out" } })
         .fromTo("[data-hero]", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 })
-        .fromTo(".chip", { opacity: 0, scale: 0.92, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.5)", stagger: 0.15 }, 0.6);
+        .fromTo(".chip", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.15 }, 0.6);
 
       // Below-the-fold blocks: fade up once as they enter, siblings staggered so grids cascade.
       g.set("[data-reveal]", { y: 20 });
