@@ -10,15 +10,11 @@ const application = {
   id: '42a08e0a-df1a-42f4-82ac-48f657ca5a9c',
   name: 'Sample Student',
   email: 'student@example.com',
-  examProvider: 'Sample Provider',
   exam: 'Sample Certification',
-  certificationUrl: 'https://example.com/certification',
-  testDate: '2027-06-15',
-  essay: 'A sample essay.',
-  requestedAmount: 250,
-  householdIncome: 30000,
-  agreement: true,
-  ageConfirmed: true,
+  practiceScore: 92,
+  practiceScoreScreenshot: 'data:image/png;base64,iVBORw0KGgo=',
+  careerImpact: 'This certification will help my education.',
+  financialNeedConfirmed: true,
   status: 'Accepted',
   notes: 'must not leave the browser',
   practiceScore: 100,
@@ -50,19 +46,16 @@ assert.deepEqual(body, {
   honeypot: '',
   name: application.name,
   email: application.email,
-  examProvider: application.examProvider,
   exam: application.exam,
-  certificationUrl: application.certificationUrl,
-  testDate: application.testDate,
-  essay: application.essay,
-  requestedAmount: application.requestedAmount,
-  householdIncome: application.householdIncome,
-  agreement: true,
-  ageConfirmed: true
+  practiceScore: application.practiceScore,
+  practiceScoreScreenshot: application.practiceScoreScreenshot,
+  careerImpact: application.careerImpact,
+  financialNeedConfirmed: true
 });
 assert.equal('status' in body, false);
 assert.equal('notes' in body, false);
-assert.equal('practiceScore' in body, false);
+assert.equal('householdIncome' in body, false);
+assert.equal('candidateId' in body, false);
 assert.equal('submittedAt' in body, false);
 
 const limited = createApplicationApi({
@@ -118,15 +111,15 @@ const adminAdapter = createSharedAdmin({
             data: [
               {
                 id: 'one', created_at: '2027-01-01T00:00:00Z', name: 'New', email: 'new@example.com',
-                exam_provider: 'Board', certification: 'Certification', certification_url: 'https://example.com',
-                test_date: '2027-06-15', essay: 'Essay', amount: 250, household_income: 30000,
-                age_confirmed: true, status: 'Pending', practice_score: null, notes: ''
+                certification: 'Certification', career_impact: 'Career answer',
+                practice_score: 92, practice_score_screenshot: 'data:image/png;base64,iVBORw0KGgo=',
+                financial_need_confirmed: true, status: 'Pending', notes: ''
               },
               {
                 id: 'old', created_at: '2026-01-01T00:00:00Z', name: 'Old', email: 'old@example.com',
-                exam_provider: 'Board', certification: 'Certification', certification_url: 'https://example.com',
-                essay: 'Essay', amount: 250, household_income: 30000,
-                age_confirmed: true, status: 'Pending', practice_score: null, notes: ''
+                certification: 'Certification', career_impact: null,
+                practice_score: null, practice_score_screenshot: null,
+                financial_need_confirmed: null, status: 'Approved', notes: ''
               }
             ],
             error: null
@@ -137,10 +130,20 @@ const adminAdapter = createSharedAdmin({
   }
 });
 await adminAdapter.submitApplication(application);
-assert.equal(insertedRow.test_date, '2027-06-15');
+assert.deepEqual(insertedRow, {
+  submission_key: application.id,
+  name: application.name,
+  email: application.email,
+  certification: application.exam,
+  career_impact: application.careerImpact,
+  practice_score: application.practiceScore,
+  practice_score_screenshot: application.practiceScoreScreenshot,
+  financial_need_confirmed: true
+});
 const savedApplications = await adminAdapter.listApplications();
-assert.match(selectedColumns, /test_date/);
-assert.equal(savedApplications[0].testDate, '2027-06-15');
-assert.equal(savedApplications[1].testDate, undefined);
+assert.match(selectedColumns, /practice_score_screenshot/);
+assert.equal(savedApplications[0].practiceScore, 92);
+assert.equal(savedApplications[0].financialNeedConfirmed, true);
+assert.equal(savedApplications[1].careerImpact, null);
 
-console.log('Protected application API checks passed: allowlisted payload, planned date mapping, public-key header, safe responses, rate-limit handling and network errors.');
+console.log('Protected application API checks passed: minimal allowlisted payload, screenshot mapping, public-key header, safe responses, rate-limit handling and network errors.');

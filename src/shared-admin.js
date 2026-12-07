@@ -26,30 +26,26 @@ export function createSharedAdmin(client) {
 
   async function submitApplication(application) {
     const row = {
+      submission_key: application.id,
       name: application.name,
       email: application.email,
-      exam_provider: application.examProvider,
       certification: application.exam,
-      certification_url: application.certificationUrl,
-      test_date: application.testDate,
-      essay: application.essay,
-      amount: application.requestedAmount,
-      household_income: application.householdIncome,
-      agreement: application.agreement === true,
-      age_confirmed: application.ageConfirmed === true
+      career_impact: application.careerImpact,
+      practice_score: application.practiceScore,
+      practice_score_screenshot: application.practiceScoreScreenshot,
+      financial_need_confirmed: application.financialNeedConfirmed === true
     };
     // No returning select: unauthenticated visitors must never read applications.
     await checked(client.from('levelup_applications').insert(row));
   }
 
   async function listApplications() {
-    const rows = await checked(client.from('levelup_applications').select('id,created_at,name,email,exam_provider,certification,certification_url,test_date,essay,amount,household_income,age_confirmed,status,practice_score,notes').order('created_at', { ascending: false }));
+    const rows = await checked(client.from('levelup_applications').select('id,created_at,name,email,certification,career_impact,practice_score,practice_score_screenshot,financial_need_confirmed,status,notes').order('created_at', { ascending: false }));
     return rows.map(row => ({
       id: row.id, name: row.name, email: row.email,
-      examProvider: row.exam_provider, exam: row.certification,
-      certificationUrl: row.certification_url, testDate: row.test_date, essay: row.essay,
-      requestedAmount: row.amount, householdIncome: row.household_income, ageConfirmed: row.age_confirmed, status: row.status,
-      practiceScore: row.practice_score, notes: row.notes,
+      exam: row.certification, careerImpact: row.career_impact,
+      practiceScore: row.practice_score, practiceScoreScreenshot: row.practice_score_screenshot,
+      financialNeedConfirmed: row.financial_need_confirmed, status: row.status, notes: row.notes,
       submittedAt: row.created_at
     }));
   }
@@ -57,7 +53,6 @@ export function createSharedAdmin(client) {
   async function updateReview(id, review) {
     await checked(client.from('levelup_applications').update({
       status: review.status,
-      practice_score: review.practiceScore === '' ? null : review.practiceScore,
       notes: review.notes
     }).eq('id', id).select('id').single());
   }

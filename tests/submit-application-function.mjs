@@ -16,6 +16,7 @@ const {
 const ORIGIN = "https://ssreeramsetty11.github.io";
 const ENDPOINT = "https://example.test/submit";
 const SUBMISSION_KEY = "4d5969f4-a03f-4ee8-8c74-86f3f7352e60";
+const PNG_SCREENSHOT = "data:image/png;base64,iVBORw0KGgo=";
 const secrets = {
   SUPABASE_URL: "https://project.supabase.co",
   SUPABASE_SECRET_KEYS: JSON.stringify({ default: "sb_secret_server_only" }),
@@ -30,15 +31,11 @@ function payload(overrides = {}) {
     honeypot: "",
     name: "Test Applicant",
     email: "Applicant@Example.com",
-    examProvider: "Example Certification Board",
     exam: "Example Certification",
-    certificationUrl: "https://certification.example/path",
-    testDate: "2027-06-15",
-    essay: "This is a test application essay.",
-    requestedAmount: 250,
-    householdIncome: 30_000,
-    agreement: true,
-    ageConfirmed: true,
+    practiceScore: 92,
+    practiceScoreScreenshot: PNG_SCREENSHOT,
+    careerImpact: "This certification will help me qualify for an internship.",
+    financialNeedConfirmed: true,
     ...overrides,
   };
 }
@@ -119,7 +116,7 @@ async function bodyOf(response) {
   const malformed = await createHandler(options)(request("not json"));
   assert.equal(malformed.status, 400);
   assert.equal((await bodyOf(malformed)).error, "invalid_request");
-  const oversized = await createHandler(options)(request(`"${"x".repeat(32 * 1024)}"`));
+  const oversized = await createHandler(options)(request(`"${"x".repeat(720 * 1024)}"`));
   assert.equal(oversized.status, 413);
 }
 
@@ -162,7 +159,7 @@ async function bodyOf(response) {
 
 {
   const { calls, options } = dependencies();
-  const response = await createHandler(options)(request(payload({ ageConfirmed: "true" })));
+  const response = await createHandler(options)(request(payload({ financialNeedConfirmed: "true" })));
   assert.equal(response.status, 400);
   assert.equal((await bodyOf(response)).error, "validation_failed");
   assert.equal(calls.captcha.length, 0);
@@ -212,25 +209,27 @@ async function bodyOf(response) {
 
 {
   const { calls, options } = dependencies();
-  const response = await createHandler(options)(request(payload({ status: "Approved", notes: "attacker value", practiceScore: 100 })));
+  const response = await createHandler(options)(request(payload({
+    status: "Approved",
+    notes: "attacker value",
+    householdIncome: 1,
+    candidateId: "must be ignored",
+    practiceScore: 100
+  })));
   assert.equal(response.status, 200);
   assert.deepEqual(await bodyOf(response), { ok: true, message: "Application received." });
   assert.deepEqual(calls.rate.map(({ kind }) => kind), ["ip", "email"]);
   assert.equal(calls.captcha.length, 1);
   assert.equal(calls.insert.length, 1);
   assert.deepEqual(Object.keys(calls.insert[0].row).sort(), [
-    "age_confirmed",
-    "agreement",
-    "amount",
+    "career_impact",
     "certification",
-    "certification_url",
     "email",
-    "essay",
-    "exam_provider",
-    "household_income",
+    "financial_need_confirmed",
     "name",
+    "practice_score",
+    "practice_score_screenshot",
     "submission_key",
-    "test_date",
   ]);
   assert.equal(calls.insert[0].row.email, "applicant@example.com");
   assert.equal(response.headers.get("cache-control"), "no-store");
@@ -238,20 +237,15 @@ async function bodyOf(response) {
 }
 
 {
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "javascript:alert(1)" })), /HTTP or HTTPS/);
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "https://user:pass@example.com" })), /without credentials/);
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "https://localhost/path" })), /without credentials/);
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "https://127.0.0.1/path" })), /without credentials/);
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "https://[::1]/path" })), /without credentials/);
-  assert.throws(() => validateApplicationPayload(payload({ certificationUrl: "https://example.com.:443" })), /without credentials/);
-  assert.throws(() => validateApplicationPayload(payload({ testDate: "" })), /planned test date/i);
-  assert.throws(() => validateApplicationPayload(payload({ testDate: "2027-02-29" })), /valid planned test date/i);
-  assert.equal(validateApplicationPayload(payload({ testDate: "2028-02-29" })).row.test_date, "2028-02-29");
-  assert.throws(() => validateApplicationPayload(payload({ requestedAmount: "250" })), /valid amount/);
-  assert.throws(() => validateApplicationPayload(payload({ requestedAmount: 1.001 })), /decimal places/);
-  assert.throws(() => validateApplicationPayload(payload({ householdIncome: -1 })), /allowed range/);
-  assert.throws(() => validateApplicationPayload(payload({ essay: Array(500).fill("word").join(" ") })), /fewer than 500/);
-  assert.equal(validateApplicationPayload(payload({ essay: Array(499).fill("word").join(" ") })).row.essay.split(" ").length, 499);
+  assert.throws(() => validateApplicationPayload(payload({ practiceScore: 84.99 })), /between 85 and 100/);
+  assert.throws(() => validateApplicationPayload(payload({ practiceScore: 101 })), /between 85 and 100/);
+  assert.throws(() => validateApplicationPayload(payload({ practiceScore: "92" })), /between 85 and 100/);
+  assert.throws(() => validateApplicationPayload(payload({ financialNeedConfirmed: false })), /Confirm/);
+  assert.throws(() => validateApplicationPayload(payload({ careerImpact: Array(201).fill("word").join(" ") })), /200 words/);
+  assert.equal(validateApplicationPayload(payload({ careerImpact: Array(200).fill("word").join(" ") })).row.career_impact.split(" ").length, 200);
+  assert.throws(() => validateApplicationPayload(payload({ practiceScoreScreenshot: "data:image/png;base64,/9j/" })), /file format/);
+  assert.throws(() => validateApplicationPayload(payload({ practiceScoreScreenshot: "data:image/gif;base64,R0lGODlh" })), /PNG, JPG, or WebP/);
+  assert.equal(validateApplicationPayload(payload()).row.practice_score_screenshot, PNG_SCREENSHOT);
 }
 
 {

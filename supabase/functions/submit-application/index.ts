@@ -2,7 +2,9 @@ const ALLOWED_ORIGIN = "https://ssreeramsetty11.github.io";
 const EXPECTED_TURNSTILE_HOSTNAME = "ssreeramsetty11.github.io";
 const EXPECTED_TURNSTILE_ACTION = "application_submit";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-const MAX_BODY_BYTES = 32 * 1024;
+const MAX_BODY_BYTES = 720 * 1024;
+const MAX_SCREENSHOT_BYTES = 500 * 1024;
+const MAX_SCREENSHOT_DATA_LENGTH = 700_000;
 const FETCH_TIMEOUT_MS = 7_000;
 const RATE_LIMIT_RETRY_SECONDS = 15 * 60;
 
@@ -50,59 +52,32 @@ function trimmedString(value, label, maxLength) {
   return result;
 }
 
-function validMoney(value, label, allowZero) {
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    throw validationError(`${label} must be a valid amount.`);
+function validScreenshot(value) {
+  if (typeof value !== "string" || value.length > MAX_SCREENSHOT_DATA_LENGTH) {
+    throw validationError("Upload a PNG, JPG, or WebP screenshot no larger than 500 KB.");
   }
-  if ((allowZero ? value < 0 : value <= 0) || value > 9_999_999_999.99) {
-    throw validationError(`${label} is outside the allowed range.`);
-  }
-  const cents = value * 100;
-  if (Math.abs(cents - Math.round(cents)) > 0.000001) {
-    throw validationError(`${label} can have no more than two decimal places.`);
-  }
-  return Math.round(cents) / 100;
-}
+  const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+  if (!match) throw validationError("Upload a PNG, JPG, or WebP screenshot no larger than 500 KB.");
 
-function validTestDate(value) {
-  const raw = trimmedString(value, "Planned test date", 10);
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-  if (!match) throw validationError("Select a valid planned test date.");
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  if (
-    parsed.getUTCFullYear() !== year ||
-    parsed.getUTCMonth() !== month - 1 ||
-    parsed.getUTCDate() !== day
-  ) {
-    throw validationError("Select a valid planned test date.");
-  }
-  return raw;
-}
-
-function validCertificationUrl(value) {
-  const raw = trimmedString(value, "Certification website URL", 2048);
-  if (/\s/.test(raw)) throw validationError("Enter a valid HTTP or HTTPS certification website URL.");
-  let parsed;
+  let binary;
   try {
-    parsed = new URL(raw);
+    binary = atob(match[2]);
   } catch {
-    throw validationError("Enter a valid HTTP or HTTPS certification website URL.");
+    throw validationError("The screenshot data could not be read.");
   }
-  const hostname = parsed.hostname.toLowerCase();
-  const publicDomainPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
-  if (
-    !["http:", "https:"].includes(parsed.protocol) ||
-    parsed.username ||
-    parsed.password ||
-    !publicDomainPattern.test(hostname) ||
-    parsed.port === "0"
-  ) {
-    throw validationError("Enter a valid HTTP or HTTPS certification website URL without credentials.");
+  if (!binary || binary.length > MAX_SCREENSHOT_BYTES) {
+    throw validationError("The screenshot must be 500 KB or smaller.");
   }
-  return parsed.href;
+  const byteAt = (index) => binary.charCodeAt(index);
+  const isPng = binary.length >= 8 &&
+    [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((byte, index) => byteAt(index) === byte);
+  const isJpeg = binary.length >= 3 && byteAt(0) === 0xff && byteAt(1) === 0xd8 && byteAt(2) === 0xff;
+  const isWebp = binary.length >= 12 &&
+    binary.slice(0, 4) === "RIFF" && binary.slice(8, 12) === "WEBP";
+  if ((match[1] === "png" && !isPng) || (match[1] === "jpeg" && !isJpeg) || (match[1] === "webp" && !isWebp)) {
+    throw validationError("The screenshot does not match its file format.");
+  }
+  return value;
 }
 
 /**
@@ -121,7 +96,7 @@ export function validateApplicationPayload(payload) {
   if (!captchaToken) throw validationError("Please complete the security check.");
   if (captchaToken.length > 2048) throw validationError("Please complete the security check again.");
 
-  const name = trimmedString(payload.name, "Full legal name", 120);
+  const name = trimmedString(payload.name, "Full name", 120);
   const email = trimmedString(payload.email, "Email address", 254).toLowerCase();
   const atIndex = email.lastIndexOf("@");
   if (
@@ -136,17 +111,19 @@ export function validateApplicationPayload(payload) {
     throw validationError("Enter a valid email address.");
   }
 
-  const examProvider = trimmedString(payload.examProvider, "Certification administrator", 100);
-  const exam = trimmedString(payload.exam, "Certification name", 160);
-  const certificationUrl = validCertificationUrl(payload.certificationUrl);
-  const testDate = validTestDate(payload.testDate);
-  const essay = trimmedString(payload.essay, "Essay", 10_000);
-  if (essay.split(/\s+/u).length >= 500) throw validationError("The essay must contain fewer than 500 words.");
-
-  const requestedAmount = validMoney(payload.requestedAmount, "Requested amount", false);
-  const householdIncome = validMoney(payload.householdIncome, "Annual household income", true);
-  if (payload.agreement !== true) throw validationError("You must accept the Conditional Grant Agreement.");
-  if (payload.ageConfirmed !== true) throw validationError("Applicants must confirm that they are at least 14 years old.");
+  const exam = trimmedString(payload.exam, "Certification exam choice", 160);
+  const careerImpact = trimmedString(payload.careerImpact, "Career or education response", 2_000);
+  if (careerImpact.split(/\s+/u).length > 200) {
+    throw validationError("The career or education response must be 200 words or fewer.");
+  }
+  const practiceScore = payload.practiceScore;
+  if (typeof practiceScore !== "number" || !Number.isFinite(practiceScore) || practiceScore < 85 || practiceScore > 100) {
+    throw validationError("The practice test score must be between 85 and 100.");
+  }
+  const practiceScoreScreenshot = validScreenshot(payload.practiceScoreScreenshot);
+  if (payload.financialNeedConfirmed !== true) {
+    throw validationError("Confirm that you meet the financial-need and practice-score requirements.");
+  }
 
   return {
     submissionKey,
@@ -156,15 +133,11 @@ export function validateApplicationPayload(payload) {
       submission_key: submissionKey,
       name,
       email,
-      exam_provider: examProvider,
       certification: exam,
-      certification_url: certificationUrl,
-      test_date: testDate,
-      essay,
-      amount: requestedAmount,
-      household_income: householdIncome,
-      agreement: true,
-      age_confirmed: true,
+      career_impact: careerImpact,
+      practice_score: practiceScore,
+      practice_score_screenshot: practiceScoreScreenshot,
+      financial_need_confirmed: true,
     },
   };
 }
