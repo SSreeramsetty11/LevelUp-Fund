@@ -4,11 +4,11 @@
 begin;
 
 alter table public.levelup_applications
-  add column if not exists career_impact text;
+  add column career_impact text;
 alter table public.levelup_applications
-  add column if not exists practice_score_screenshot text;
+  add column practice_score_screenshot text;
 alter table public.levelup_applications
-  add column if not exists financial_need_confirmed boolean;
+  add column financial_need_confirmed boolean;
 
 -- Legacy columns stay available for historical test records, but new records
 -- no longer need them. Do not delete existing rows as part of this migration.
