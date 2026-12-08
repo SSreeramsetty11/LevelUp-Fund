@@ -2,7 +2,7 @@
 <html lang="en" class="dark scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-ZgFSwFvNncQELAfp5YLPaug8vjwH4ThR8b6XzcStKaM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-JelB98EMU5fWR3TmuMzb40MlCas0oP/u+1I86nyC7es='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -271,7 +271,6 @@
     html.dark .dark\:bg-slate-900 { background-color: #131D30; }
     html.dark .dark\:bg-slate-950 { background-color: #0B1120; }
     html.dark :is(.dark\:border-slate-800, .dark\:border-slate-700) { border-color: #2A3850; }
-    #agreement { accent-color: var(--link); }
 
     /* ---------- Liquid glass ---------- */
     .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -668,7 +667,7 @@
 
           <div class="chip chip-a chip-ok">
             <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <div><strong>Practice test</strong><span class="sub">For exams · 70 to 80%</span></div>
+            <div><strong>Practice test</strong><span class="sub">85% minimum</span></div>
           </div>
           <div class="chip chip-b">
             <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span>
@@ -731,12 +730,12 @@
 
     <!-- How it works -->
     <section id="how-it-works" class="section section-alt scroll-mt-24"><div class="wrap">
-      <div class="section-head" data-reveal><p class="eyebrow">How it works</p><h2>Four steps from application to score report.</h2><p class="lede">Exam-based credentials add a practice test at step 2.</p></div>
+      <div class="section-head" data-reveal><p class="eyebrow">How it works</p><h2>Four steps from application to certification.</h2><p class="lede">A simple process with no cash transfers and no card details shared.</p></div>
       <div class="process-list">
-        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><h3><span class="sr-only">Step 1: </span>Apply &amp; verify</h3><p>Tell us about the certification or credential you want and why. We'll follow up about identity and, where relevant, testing-profile verification.</p><span class="badge"><span>Identity verification</span></span></article>
-        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3><span class="sr-only">Step 2: </span>Take a practice test</h3><p>For exam-based credentials, we'll send practice-test instructions and review your score. The benchmark is typically <strong>70 to 80%</strong>, depending on the exam.</p><span class="badge"><span>70 to 80% benchmark</span></span></article>
-        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><h3><span class="sr-only">Step 3: </span>Get it covered</h3><p>If approved, we'll contact you to arrange payment directly, such as an exam voucher or enrollment with the provider. <strong>No cash</strong> is transferred to applicants.</p><span class="badge"><span>No cash transfers</span></span></article>
-        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3><span class="sr-only">Step 4: </span>Report &amp; pay it forward</h3><p>Share your official score report or certificate once you finish. An alumni pledge to help future students is optional.</p><span class="badge"><span>Optional pledge</span></span></article>
+        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><h3><span class="sr-only">Step 1: </span>Submit your application</h3><p>Share your certification choice, practice score screenshot, and a short answer about how the certification will help your career or education.</p><span class="badge"><span>Short application</span></span></article>
+        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3><span class="sr-only">Step 2: </span>We review your application</h3><p>Our team reviews your financial-need confirmation, goals, and practice exam score. A score of at least <strong>85%</strong> is required.</p><span class="badge"><span>85% minimum</span></span></article>
+        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><h3><span class="sr-only">Step 3: </span>Join a live checkout</h3><p>If approved, you'll join a quick Zoom call and share your screen at the testing vendor's checkout. Our team pays the testing vendor directly—no cash transfers and no card details shared.</p><span class="badge"><span>Direct vendor payment</span></span></article>
+        <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3><span class="sr-only">Step 4: </span>Take your certification exam</h3><p>Complete your exam and keep building toward your career or education goals.</p><span class="badge"><span>Your next step</span></span></article>
       </div>
     </div></section>
 
@@ -745,24 +744,24 @@
       <div class="wrap rules-grid">
         <div data-reveal>
           <p class="eyebrow">Grant rules</p>
-          <h2 class="mt-5">What every grant requires.</h2>
-          <p class="lede mt-6">Every grant follows the same rules.</p>
+          <h2 class="mt-5">Simple, clear grant guidelines.</h2>
+          <p class="lede mt-6">We keep the process focused on need, preparation, and direct payment.</p>
         </div>
 
         <div class="space-y-4">
           <article class="rule card" data-reveal>
             <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <div><h3>No cash transfers</h3><p>Applicants do not receive cash. Approved support is arranged through the fund.</p></div>
+            <div><h3>Direct vendor payment</h3><p>Applicants never receive cash. Our team pays the testing vendor directly during the live checkout call.</p></div>
           </article>
 
           <article class="rule card" data-reveal>
             <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-            <div><h3>48-hour notice</h3><p>If your schedule changes, tell us at least <strong>48 hours</strong> in advance. Your testing provider may have additional rules.</p></div>
+            <div><h3>Private live checkout</h3><p>You share only the checkout page on a quick Zoom call. You do not receive or share any card details.</p></div>
           </article>
 
           <article class="rule card" data-reveal>
             <span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span>
-            <div><h3>Conditional grant agreement</h3><p>If awarded a grant, you agree to give 48-hour notice for schedule changes and provide your official score report or certificate within <strong>14 days</strong> after your exam or completion, regardless of the result.</p></div>
+            <div><h3>Need and preparation</h3><p>You confirm that you cannot afford the fee out of pocket and submit a practice exam score of at least <strong>85%</strong>.</p></div>
           </article>
         </div>
       </div>
@@ -771,9 +770,9 @@
     <!-- Frequently asked questions -->
     <section id="faq" class="faq section scroll-mt-24"><div class="faq-inner"><div data-reveal><p class="eyebrow">FAQ</p><h2 class="mt-5">Frequently asked questions.</h2></div><div class="faq-list" data-reveal>
       <details><summary>What does the fund help cover?</summary><p>The fund is intended to cover eligible certification and credentialing fees that students would otherwise pay for themselves, such as industry exams or platform certificates like Bloomberg Market Concepts and Coursera. Applications are subject to review and available funding.</p></details>
-      <details><summary>What happens after I apply?</summary><p>The intended process includes a follow-up about verification and a practice test. This website is currently in test mode; use sample information only.</p></details>
-      <details><summary>What if I need to change my exam or start date?</summary><p>Give at least 48 hours' notice and follow any additional requirements from your testing provider.</p></details>
-      <details><summary>Do I need to pass to report my results?</summary><p>No. The grant agreement asks for your official score report or certificate within 14 days, whatever the result.</p></details>
+      <details><summary>What happens after I apply?</summary><p>Our team reviews your certification choice, practice score, financial-need confirmation, and short answer. Approved applicants receive an email to arrange a quick Zoom checkout.</p></details>
+      <details><summary>How does the live checkout work?</summary><p>You join a quick Zoom call and share your screen on the testing vendor's checkout page. Our team pays the vendor directly. You never receive cash or see our card details.</p></details>
+      <details><summary>What information does the application collect?</summary><p>We ask only for your name, email, certification exam choice, practice score and screenshot, a short career or education answer, and a financial-need confirmation. Crop screenshots to remove unrelated personal details.</p></details>
       <details><summary>Is the website accepting real applications?</summary><p>No. The application and admin dashboard are in test mode. Sample submissions are stored in the shared database.</p></details>
     </div></div></section>
 
@@ -842,9 +841,9 @@
       </div>
     </div>
     <div class="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
-      <div><a href="#" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6"/><path d="m6 19 6-6 6 6"/></svg></span><span class="wordmark">The LevelUp Fund<span class="brand-dot">.</span></span></a><p class="mt-5 max-w-md text-sm leading-7 text-slate-400">We cover exam and program fees so eligible students can earn certifications and credentials.</p><p class="mt-4 max-w-md text-sm leading-7 text-slate-400">Grant support is subject to review and available funding. Certification and program names are trademarks of their respective owners; examples are illustrative and imply no affiliation or endorsement.</p><p class="mt-4 text-sm text-slate-400">Fiscally sponsored by Hack Club Bank (501(c)(3) non-profit).</p></div>
+      <div><a href="#" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6"/><path d="m6 19 6-6 6 6"/></svg></span><span class="wordmark">The LevelUp Fund<span class="brand-dot">.</span></span></a><p class="mt-5 max-w-md text-sm leading-7 text-slate-400">We cover exam and program fees so eligible students can earn certifications and credentials.</p><p class="mt-4 max-w-md text-sm leading-7 text-slate-400">Grant support is subject to review and available funding. Certification and program names are trademarks of their respective owners; examples are illustrative and imply no affiliation or endorsement.</p><p class="mt-4 max-w-md text-sm leading-7 text-slate-400">The LevelUp Fund is fiscally sponsored by <a href="https://hackclub.com/hcb" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">HCB</a>, a project of The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN: 81-2908499). Fiscal sponsorship does not imply endorsement.</p></div>
       <div><h2 class="text-sm font-bold text-white">Explore</h2><div class="mt-5 grid gap-3 text-sm"><a href="#how-it-works" class="hover:text-white">How it works</a><a href="#rules" class="hover:text-white">Grant guidelines</a><a href="#faq" class="hover:text-white">FAQ</a><a href="team.html" class="hover:text-white">Our team</a><a href="apply.html" class="hover:text-white">Apply</a><a href="privacy.html" class="hover:text-white">Privacy</a><a href="data-policy.html" class="hover:text-white">Data policy</a></div></div>
-      <div><h2 class="text-sm font-bold text-white">Connect</h2><div class="mt-5 grid gap-3 text-sm"><a href="support.html" class="hover:text-white">Contact support</a><a href="https://hackclub.com/fiscal-sponsorship?utm_source=hcb&amp;utm_medium=web&amp;utm_campaign=learnmore" target="_blank" rel="noopener noreferrer" class="hover:text-white">Hack Club Bank</a><button id="open-admin" type="button" class="w-fit hover:text-white">Admin login</button><p id="admin-load-status" role="status" hidden class="max-w-xs leading-6 text-slate-300"></p></div></div>
+      <div><h2 class="text-sm font-bold text-white">Connect</h2><div class="mt-5 grid gap-3 text-sm"><a href="support.html" class="hover:text-white">Contact support</a><a href="https://hackclub.com/hcb" target="_blank" rel="noopener noreferrer" class="hover:text-white">HCB</a><button id="open-admin" type="button" class="w-fit hover:text-white">Admin login</button><p id="admin-load-status" role="status" hidden class="max-w-xs leading-6 text-slate-300"></p></div></div>
     </div><div class="mx-auto mt-12 max-w-7xl border-t border-slate-800 px-6 pt-6 text-xs text-slate-400 sm:px-8">© <span id="year"></span> The LevelUp Fund.</div>
   </footer>
 
@@ -977,7 +976,7 @@
             </h3>
 
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Review entries, including past approved and rejected applications. You can also save a practice score and prepare an email.
+              Review entries, including past approved and rejected applications, add internal notes, and prepare a decision email.
             </p>
           </div>
 
@@ -990,7 +989,6 @@
               <option value="All">All applications</option>
               <option value="Decided">Past decisions (approved and rejected)</option>
               <option value="Pending">Pending</option>
-              <option value="Practice test sent">Practice test sent</option>
               <option value="In review">In review</option>
               <option value="Approved">Approved</option>
               <option value="Rejected">Rejected</option>
@@ -1300,7 +1298,6 @@
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/+esm";
     import { createSharedAdmin } from "./src/shared-admin.js";
-    import { evaluateIncomeEligibility, incomeClassFor } from "./src/eligibility.js";
     import { createAuthCaptcha } from "./src/auth-captcha.js";
     import { createEmailDraft, createGmailComposeLink, createMailtoLink, createSupportReplyDraft, formatEmailDraft } from "./src/email-draft.js";
     import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, TURNSTILE_SITE_KEY } from "./src/supabase-config.js";
@@ -1550,306 +1547,117 @@
 
     async function renderApplications() {
       applicationList.replaceChildren();
-
       let applications;
-
       try {
         applications = await backend.listApplications();
-      } catch (error) {
-        applicationList.append(
-          createElement("p", "text-sm text-red-600", "Could not load applications.")
-        );
+      } catch {
+        applicationList.append(createElement("p", "text-sm text-red-600", "Could not load applications."));
         return;
       }
-
       if (!dashboard.open) return;
+
       document.getElementById("total-count").textContent = applications.length;
       document.getElementById("pending-count").textContent =
-        applications.filter((item) => item.status === "Pending").length;
+        applications.filter((item) => item.status === "Pending" || item.status === "In review").length;
 
       const selected = statusFilter.value;
-
       const visible = selected === "All"
         ? applications
         : selected === "Decided"
           ? applications.filter((item) => item.status === "Approved" || item.status === "Rejected")
           : applications.filter((item) => item.status === selected);
 
-      if (visible.length === 0) {
-        applicationList.append(
-          createElement(
-            "p",
-            "rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-400 dark:border-slate-700",
-            "No applications match this view."
-          )
-        );
+      if (!visible.length) {
+        applicationList.append(createElement("p", "rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-400 dark:border-slate-700", "No applications match this view."));
         return;
       }
 
       visible.forEach((application) => {
-        const card = createElement(
-          "article",
-          "rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-        );
-
-        const header = createElement(
-          "div",
-          "flex flex-wrap items-start justify-between gap-3"
-        );
-
-        const name = createElement(
-          "h4",
-          "break-words text-lg font-bold",
-          application.name
-        );
-
+        const card = createElement("article", "rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900");
+        const header = createElement("div", "flex flex-wrap items-start justify-between gap-3");
+        const name = createElement("h4", "break-words text-lg font-bold", application.name || "Name not provided");
         const submitted = new Date(application.submittedAt);
-
-        const date = createElement(
-          "p",
-          "text-xs text-slate-400",
-          Number.isNaN(submitted.getTime())
-            ? "Date unavailable"
-            : "Submitted " + submitted.toLocaleString()
-        );
-
+        const date = createElement("p", "text-xs text-slate-400", Number.isNaN(submitted.getTime()) ? "Date unavailable" : "Submitted " + submitted.toLocaleString());
         header.append(name, date);
 
-        const details = createElement(
-          "dl",
-          "mt-5 grid gap-4 sm:grid-cols-2"
-        );
-
+        const details = createElement("dl", "mt-5 grid gap-4 sm:grid-cols-2");
         details.append(
-          detail("Email", application.email),
-          detail(application.examProvider ? "Exam provider" : "Candidate ID (older entry)", application.examProvider || application.candidateId),
-          detail("Exam", application.exam),
-          detail("Certification website URL", application.certificationUrl || "Not provided"),
-          detail("Planned test date", application.testDate ? new Date(`${application.testDate}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }) : "Not provided"),
-          detail("Age confirmation", application.ageConfirmed === true ? "Applicant confirmed they are at least 14" : "Not recorded"),
-          detail(application.essay ? "Grant essay" : "Student status and goals (older entry)", application.essay || application.studentInfo),
-          detail("Amount requested", application.requestedAmount != null ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(application.requestedAmount) : "Not provided"),
-          detail("Annual household income", application.householdIncome != null ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(application.householdIncome) : "Not provided"),
-          detail("Household income class (calculated)", application.householdIncome != null ? (incomeClassFor(Number(application.householdIncome))?.label || "Not available") : "Not provided"),
-          detail("Income eligibility", application.householdIncome == null || application.requestedAmount == null ? "Not recorded; review required" : ({ over_income_limit: "Reported income exceeds $90,000", request_not_high_enough: "Requested amount does not exceed 0.75% of income", eligible: "Income rules met; review still required", invalid: "Invalid information; review required" })[evaluateIncomeEligibility(Number(application.householdIncome), Number(application.requestedAmount))])
+          detail("Email", application.email || "Not provided"),
+          detail("Certification exam", application.exam || "Not provided"),
+          detail("Practice test score", application.practiceScore == null ? "Not provided" : `${application.practiceScore}%`),
+          detail("Financial need confirmation", application.financialNeedConfirmed === true ? "Confirmed" : "Not provided"),
+          detail("Career or education impact", application.careerImpact || "Not provided")
         );
 
-        // Manual free-tool workflow: nothing is sent to Sapling by this site.
-        // Only the essay is copied, and only after the reviewer chooses to copy it.
-        const detector = createElement("div", "mt-5 rounded-xl bg-slate-50 p-4 dark:bg-slate-800");
-        const detectorTitle = createElement("p", "text-sm font-semibold", "Optional AI-writing check");
-        const detectorInfo = createElement("p", "mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300", "Sapling's free web tool accepts up to 2,000 characters per check. Results can be wrong and must not be used as the sole basis for a decision. Obtain appropriate permission before sharing an essay with another service.");
-        const detectorActions = createElement("div", "mt-3 flex flex-wrap items-center gap-3");
-        const copyEssay = createElement("button", "rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600", "Copy essay");
-        copyEssay.type = "button";
-        const detectorStatus = createElement("p", "mt-2 text-xs text-slate-600 dark:text-slate-300", "");
-        detectorStatus.setAttribute("role", "status");
-        copyEssay.addEventListener("click", async () => {
-          const essay = application.essay || application.studentInfo || "";
-          if (!essay) { detectorStatus.textContent = "There is no essay to copy."; return; }
-          try {
-            await navigator.clipboard.writeText(essay);
-            detectorStatus.textContent = "Essay copied. Open Sapling and paste it there. No text has been sent automatically.";
-          } catch {
-            detectorStatus.textContent = "Could not copy automatically. Select and copy the essay above instead.";
-          }
-        });
-        const detectorLink = createElement("a", "text-xs font-semibold text-blue-700 underline dark:text-blue-400", "Open Sapling detector ↗");
-        detectorLink.href = "https://sapling.ai/ai-content-detector";
-        detectorLink.target = "_blank";
-        detectorLink.rel = "noopener noreferrer";
-        detectorActions.append(copyEssay, detectorLink);
-        detector.append(detectorTitle, detectorInfo, detectorActions, detectorStatus);
+        const screenshot = createElement("div", "mt-5");
+        const screenshotTitle = createElement("p", "text-xs font-bold uppercase tracking-wide text-slate-400", "Practice score screenshot");
+        screenshot.append(screenshotTitle);
+        if (typeof application.practiceScoreScreenshot === "string" &&
+            application.practiceScoreScreenshot.length <= 700000 &&
+            /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(application.practiceScoreScreenshot)) {
+          const image = createElement("img", "mt-2 max-h-80 max-w-full rounded-xl border border-slate-200 object-contain dark:border-slate-700");
+          image.src = application.practiceScoreScreenshot;
+          image.alt = `Practice score screenshot submitted by ${application.name || "applicant"}`;
+          image.loading = "lazy";
+          screenshot.append(image);
+        } else {
+          screenshot.append(createElement("p", "mt-1 text-sm text-slate-500", "Not provided"));
+        }
 
-        const editArea = createElement(
-          "div",
-          "mt-5 grid gap-4 border-t border-slate-200 pt-5 dark:border-slate-800 sm:grid-cols-2"
-        );
-
+        const editArea = createElement("div", "mt-5 grid gap-4 border-t border-slate-200 pt-5 dark:border-slate-800 sm:grid-cols-2");
         const statusWrapper = createElement("div");
-        const statusLabel = createElement(
-          "label",
-          "mb-2 block text-sm font-semibold",
-          "Status"
-        );
-
-        const statusSelect = createElement(
-          "select",
-          "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-        );
-
+        const statusLabel = createElement("label", "mb-2 block text-sm font-semibold", "Status");
+        const statusSelect = createElement("select", "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950");
         const statusId = "status-" + application.id;
         statusLabel.htmlFor = statusId;
         statusSelect.id = statusId;
-
-        [
-          "Pending",
-          "Practice test sent",
-          "In review",
-          "Approved",
-          "Rejected"
-        ].forEach((status) => {
+        ["Pending", "In review", "Approved", "Rejected"].forEach((status) => {
           const option = createElement("option", "", status);
           option.value = status;
           statusSelect.append(option);
         });
-
-        statusSelect.value = application.status || "Pending";
+        statusSelect.value = ["Pending", "In review", "Approved", "Rejected"].includes(application.status) ? application.status : "In review";
         statusWrapper.append(statusLabel, statusSelect);
 
-        const scoreWrapper = createElement("div");
-        const scoreLabel = createElement(
-          "label",
-          "mb-2 block text-sm font-semibold",
-          "Practice score (%)"
-        );
-
-        const scoreInput = createElement(
-          "input",
-          "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-        );
-
-        const scoreId = "score-" + application.id;
-        scoreLabel.htmlFor = scoreId;
-        scoreInput.id = scoreId;
-        scoreInput.type = "number";
-        scoreInput.min = "0";
-        scoreInput.max = "100";
-        scoreInput.step = "any";
-        scoreInput.placeholder = "Optional";
-        scoreInput.value = application.practiceScore ?? "";
-
-        scoreWrapper.append(scoreLabel, scoreInput);
-
         const notesWrapper = createElement("div", "sm:col-span-2");
-        const notesLabel = createElement(
-          "label",
-          "mb-2 block text-sm font-semibold",
-          "Admin notes"
-        );
-
-        const notesInput = createElement(
-          "textarea",
-          "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
-        );
-
+        const notesLabel = createElement("label", "mb-2 block text-sm font-semibold", "Admin notes");
+        const notesInput = createElement("textarea", "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950");
         const notesId = "notes-" + application.id;
         notesLabel.htmlFor = notesId;
         notesInput.id = notesId;
         notesInput.rows = 3;
         notesInput.maxLength = 2000;
         notesInput.value = application.notes || "";
-
         notesWrapper.append(notesLabel, notesInput);
 
-        const saveButton = createElement(
-          "button",
-          "rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900",
-          "Save review"
-        );
-
+        const saveButton = createElement("button", "rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900", "Save review");
         saveButton.type = "button";
-
         saveButton.addEventListener("click", async () => {
-          const scoreValue = scoreInput.value.trim();
-
-          if (
-            scoreValue !== "" &&
-            (
-              !Number.isFinite(Number(scoreValue)) ||
-              Number(scoreValue) < 0 ||
-              Number(scoreValue) > 100
-            )
-          ) {
-            window.alert("Enter a practice score between 0 and 100.");
-            scoreInput.focus();
-            return;
-          }
-
-          if (application.householdIncome != null && Number(application.householdIncome) > 90000 && statusSelect.value !== "Rejected") {
-            window.alert("Applications with reported annual household income over $90,000 must remain rejected.");
-            return;
-          }
-          // Previously approved records without income remain editable; new approvals require the rule.
-          if (statusSelect.value === "Approved" && application.status !== "Approved") {
-            const income = application.householdIncome;
-            const amount = application.requestedAmount;
-            if (income == null || amount == null || evaluateIncomeEligibility(Number(income), Number(amount)) !== "eligible") {
-              window.alert("Cannot approve: annual household income must be at most $90,000, and the requested amount must exceed 0.75% of that income. Older applications without income cannot be newly approved.");
-              return;
-            }
-          }
           try {
-            await backend.updateReview(application.id, {
-              status: statusSelect.value,
-              practiceScore: scoreValue,
-              notes: notesInput.value.trim()
-            });
-
+            await backend.updateReview(application.id, { status: statusSelect.value, notes: notesInput.value.trim() });
             await renderApplications();
-          } catch (error) {
+          } catch {
             window.alert("Could not save this review.");
           }
         });
+        editArea.append(statusWrapper, notesWrapper, saveButton);
 
-        const actions = createElement(
-          "div",
-          "mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-5 dark:border-slate-800"
-        );
-
-        const practiceEmail = createElement(
-          "button",
-          "rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800",
-          "Prepare practice-test email"
-        );
-        practiceEmail.type = "button";
-        practiceEmail.addEventListener("click", () => openEmailDraft(application, "practice"));
-
-        const approvedEmail = createElement(
-          "button",
-          "rounded-xl border border-emerald-300 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950",
-          "Prepare approval email"
-        );
+        const actions = createElement("div", "mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-5 dark:border-slate-800");
+        const approvedEmail = createElement("button", "rounded-xl border border-emerald-300 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950", "Prepare approval email");
         approvedEmail.type = "button";
         approvedEmail.addEventListener("click", () => openEmailDraft(application, "approved"));
-
-        const rejectedEmail = createElement(
-          "button",
-          "rounded-xl border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950",
-          "Prepare rejection email"
-        );
+        const rejectedEmail = createElement("button", "rounded-xl border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950", "Prepare rejection email");
         rejectedEmail.type = "button";
         rejectedEmail.addEventListener("click", () => openEmailDraft(application, "rejected"));
-
-        const deleteButton = createElement(
-          "button",
-          "rounded-xl px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950",
-          "Delete"
-        );
-
+        const deleteButton = createElement("button", "rounded-xl px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950", "Delete");
         deleteButton.type = "button";
-
         deleteButton.addEventListener("click", async () => {
           if (!window.confirm("Delete this application?")) return;
           try { await backend.deleteApplication(application.id); await renderApplications(); }
-          catch (error) { window.alert("Could not delete this application."); }
+          catch { window.alert("Could not delete this application."); }
         });
-
-        editArea.append(
-          statusWrapper,
-          scoreWrapper,
-          notesWrapper,
-          saveButton
-        );
-
-        actions.append(
-          practiceEmail,
-          approvedEmail,
-          rejectedEmail,
-          deleteButton
-        );
-
-        card.append(header, details, detector, editArea, actions);
+        actions.append(approvedEmail, rejectedEmail, deleteButton);
+        card.append(header, details, screenshot, editArea, actions);
         applicationList.append(card);
       });
     }

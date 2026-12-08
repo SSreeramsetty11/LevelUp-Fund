@@ -9,21 +9,12 @@ export function createEmailDraft(application, type) {
   let subject;
   let body;
 
-  if (type === "practice") {
-    subject = "Your LevelUp Fund practice test";
-    body =
-      `Hi ${name},\n\n` +
-      `Thank you for applying to The LevelUp Fund for ${certification}.\n\n` +
-      "Here are the next steps for your practice test:\n\n" +
-      "[Add practice-test instructions or link here]\n\n" +
-      "Please reply with your results when complete.\n\n" +
-      "Best,\nThe LevelUp Fund";
-  } else if (type === "approved") {
+  if (type === "approved") {
     subject = "Your LevelUp Fund application";
     body =
       `Hi ${name},\n\n` +
       `We're pleased to let you know that your application for ${certification} has been approved.\n\n` +
-      "We'll follow up with the next steps for arranging your certification.\n\n" +
+      "We'll contact you to schedule a short Zoom checkout. You'll share your screen at the testing vendor's checkout page, and our team will pay the vendor directly. You will not receive cash or need to share card details.\n\n" +
       "Best,\nThe LevelUp Fund";
   } else if (type === "rejected") {
     subject = "Your LevelUp Fund application";

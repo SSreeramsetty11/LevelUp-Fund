@@ -85,4 +85,4 @@ The status must be `401` or `403`. A `200` or `201` means the support table is n
 - A valid protected request appears once.
 - Direct REST insertion returns `401` or `403`.
 - The application form still submits successfully.
-- The Privacy Policy and Data Policy have been reviewed with Hack Club Bank.
+- The Privacy Policy and Data Policy have been reviewed with HCB.

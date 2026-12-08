@@ -27,9 +27,12 @@ The site uses only a public publishable key. The database's row-level security�
 - The current demo stores old sample records in each browser. Those records are not automatically migrated into the shared database.
 - Test the public submission path, spam controls, backup and retention settings, privacy notice, admin onboarding and recovery, and error handling before accepting real applications. The current branch does not provide automated decision emails, an abuse-prevention system, or a migration tool.
 
-## Age eligibility
+## Applicant eligibility
 
-The fund's policy is that applicants must be at least 14. The application uses a self-attestation; it does not independently verify age. The additional migration `supabase/migrations/202611110001_age_confirmation.sql` must be applied after the initial migration to require this confirmation for new submissions. Existing sample records remain reviewable and display “Not recorded.” A caller could submit a false affirmation directly, so this is not identity or age verification. Teenagers may still be minors; consult Hack Club Bank about applicable privacy and consent requirements before accepting real applications.
+The current simplified form does not request a birth date or identity document.
+If the program keeps a minimum-age rule, publish it clearly and ask HCB to
+review the privacy and consent process before accepting real applications.
+Turnstile and an email address do not verify a person's age or identity.
 
 Inter font files are served locally. Tailwind CSS, the Supabase client CDN, and Supabase still receive requests as part of operating the site; assess those services when preparing the privacy notice.
 
