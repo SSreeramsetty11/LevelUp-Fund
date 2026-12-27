@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source=fs.readFileSync('supabase/functions/submit-support-request/index.ts','utf8');
 const mod=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
-const ORIGIN='https://ssreeramsetty11.github.io';
+const ORIGIN='https://levelupfund.us';
 const KEY='4d5969f4-a03f-4ee8-8c74-86f3f7352e60';
 const secrets={SUPABASE_URL:'https://project.supabase.co',SUPABASE_SECRET_KEYS:JSON.stringify({default:'sb_secret_server'}),TURNSTILE_SECRET_KEY:'turnstile-secret',RATE_LIMIT_SECRET:'rate-limit-secret-at-least-32-bytes-long'};
 const payload=(overrides={})=>({submissionKey:KEY,captchaToken:'valid-token',honeypot:'',name:'Sample Student',email:'Student@Example.com',category:'Application question',subject:'Question about my application',message:'This is a sample support request message.',privacyAcknowledged:true,contactEligibilityConfirmed:true,...overrides});
@@ -18,6 +18,6 @@ assert.throws(()=>mod.validateSupportPayload(payload({contactEligibilityConfirme
 d=deps({verifyTurnstile:async(i)=>{d.calls.captcha.push(i);return false;}});response=await mod.createHandler(d.options)(request());assert.equal(response.status,400);assert.equal((await response.json()).error,'captcha_invalid');
 d=deps();response=await mod.createHandler(d.options)(request(payload({status:'Resolved',adminNotes:'attacker'})));assert.equal(response.status,200);assert.deepEqual(d.calls.rate.map(i=>i.kind),['support_ip','support_email']);assert.equal(d.calls.insert.length,1);assert.deepEqual(Object.keys(d.calls.insert[0].row).sort(),['category','contact_eligibility_confirmed','email','message','name','privacy_acknowledged','subject','submission_key']);assert.equal(d.calls.insert[0].row.email,'student@example.com');
 const config=mod.readConfiguration((name)=>secrets[name]||'');let captured;
-assert.equal(await mod.verifyTurnstile({token:'token',remoteIp:'203.0.113.42',submissionKey:KEY,config,fetchImpl:async(_url,init)=>{captured=init;return Response.json({success:true,hostname:'ssreeramsetty11.github.io',action:'support_submit'});}}),true);assert.equal(captured.body.get('secret'),secrets.TURNSTILE_SECRET_KEY);
+assert.equal(await mod.verifyTurnstile({token:'token',remoteIp:'203.0.113.42',submissionKey:KEY,config,fetchImpl:async(_url,init)=>{captured=init;return Response.json({success:true,hostname:'levelupfund.us',action:'support_submit'});}}),true);assert.equal(captured.body.get('secret'),secrets.TURNSTILE_SECRET_KEY);
 await mod.insertSupportRequest({row:{submission_key:KEY},config,fetchImpl:async(url,init)=>{captured={url,init};return new Response(null,{status:201});}});assert.match(captured.url,/levelup_support_requests\?on_conflict=submission_key$/);assert.equal(captured.init.headers.Prefer,'resolution=ignore-duplicates,return=minimal');
 console.log('Protected support Edge Function tests passed.');
