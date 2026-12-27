@@ -13,7 +13,7 @@ const {
   verifyTurnstile,
 } = await import("data:text/javascript;base64," + Buffer.from(functionSource).toString("base64"));
 
-const ORIGIN = "https://ssreeramsetty11.github.io";
+const ORIGIN = "https://levelupfund.us";
 const ENDPOINT = "https://example.test/submit";
 const SUBMISSION_KEY = "4d5969f4-a03f-4ee8-8c74-86f3f7352e60";
 const PNG_SCREENSHOT = "data:image/png;base64,iVBORw0KGgo=";
@@ -300,9 +300,9 @@ async function bodyOf(response) {
 {
   const config = readConfiguration((name) => secrets[name] || "");
   const results = [
-    { success: true, hostname: "ssreeramsetty11.github.io", action: "application_submit" },
-    { success: true, hostname: "ssreeramsetty11.github.io.evil.test", action: "application_submit" },
-    { success: true, hostname: "ssreeramsetty11.github.io", action: "login" },
+    { success: true, hostname: "levelupfund.us", action: "application_submit" },
+    { success: true, hostname: "levelupfund.us.evil.test", action: "application_submit" },
+    { success: true, hostname: "levelupfund.us", action: "login" },
   ];
   const verdicts = [];
   for (const result of results) {

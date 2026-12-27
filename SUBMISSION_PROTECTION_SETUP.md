@@ -1,8 +1,7 @@
 # Data-minimized application deployment
 
-The live site is still in **Test mode**. Keep it there and use made-up
-information throughout this rollout. This change replaces the legacy income,
-identity, and conditional-grant fields with:
+The live site accepts real applications on `https://levelupfund.us`. This
+protected path collects only:
 
 - full name;
 - email address;
@@ -18,8 +17,8 @@ listed above.
 ## 1. Prepare a short maintenance window
 
 The Edge Function, database allowlist, and website must agree on the same
-fields. While switching them, leave Test mode visible and do not invite anyone
-to submit an application.
+fields. While switching them, pause new public submissions until the updated
+function and pages are both live.
 
 ## 2. Apply the database migration
 
@@ -64,8 +63,8 @@ Do not publish with a failing command.
 ## 5. Publish and test the website
 
 1. Push the reviewed website commit and wait for GitHub Pages to finish.
-2. Open the HTTPS `apply.html` page.
-3. Submit one fake application with an 85–100 score and a small sample image.
+2. Open the HTTPS `https://levelupfund.us/apply.html` page.
+3. Submit one application with an 85–100 score and a small sample image.
 4. Confirm the application appears exactly once in the admin dashboard.
 5. Confirm the dashboard shows the score, screenshot, short answer, and
    financial-need confirmation.
@@ -80,7 +79,7 @@ Use the publishable browser key to attempt a direct empty insert into
 `levelup_applications`. It must fail with HTTP 401 or 403. Public reads must
 also fail, while the protected form must still work.
 
-## 7. Before leaving Test mode
+## 7. Production launch checks
 
 - HCB has reviewed the final application, privacy notice, data policy, payment
   workflow, retention schedule, and applicant-support process.

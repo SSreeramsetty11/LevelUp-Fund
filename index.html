@@ -14,6 +14,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The LevelUp Fund" />
   <meta property="og:description" content="The LevelUp Fund covers certification and credential fees for eligible students, from industry exams to platform certificates. See how grants work and apply." />
+  <meta property="og:url" content="https://levelupfund.us/" />
+  <link rel="canonical" href="https://levelupfund.us/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5C85C'/%3E%3Cpath d='m10 17 6-6 6 6M10 23l6-6 6 6' fill='none' stroke='%23101C35' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -162,8 +164,6 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
     .eg { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.75rem; font-size: .8rem; color: var(--faint); }
     .eg .tag { padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--fill); color: var(--muted); }
-    .demo-note { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; color: var(--faint); background: var(--fill); }
-
     .hero-visual { position: relative; max-width: 31rem; width: 100%; margin-inline: auto; padding: 1.5rem 1rem; }
     .hero-visual::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,200,92,.22), transparent); filter: blur(30px); }
     .voucher-wrap { filter: drop-shadow(0 30px 38px var(--voucher-shadow)); rotate: -2.5deg; perspective: 900px; }
@@ -304,7 +304,7 @@
     .site-header .wordmark, .nav-link, .nav-apply, .menu-btn { white-space: nowrap; }
 
     /* Frosted pills, chips and round buttons */
-    .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
+    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
       background: var(--glass-bg-2); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
       border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 20px -14px rgba(0,0,0,.4);
     }
@@ -460,18 +460,18 @@
     @media (prefers-reduced-motion: reduce) { dialog { scale: 1; filter: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
     /* Higher contrast: near-solid surfaces with a defined border. */
     @media (prefers-contrast: more) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
       .ambient { display: none; }
       .card p, .rule p, .process-row p, .faq details p, .lede { color: var(--text); }
     }
 
     @media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
     @media (prefers-reduced-transparency: reduce) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
       .ambient { display: none; }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
     }
 
 
@@ -503,8 +503,7 @@
     .card .icon-tile { transition: scale .2s var(--ease-out); }
     @media (hover: hover) and (pointer: fine) { .card .icon-tile:hover { scale: 1.1; } .pill:hover { scale: 1.03; transition-timing-function: var(--ease-out); transition-duration: .18s; } }
     /* Plain text where there were capsules. */
-    .eg, .demo-note { color: var(--muted); font-size: .875rem; }
-    .demo-note { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .eg { color: var(--muted); font-size: .875rem; }
 
     /* TEMP-THEME-TOGGLE */
     .temp-theme { position: fixed; right: 1rem; bottom: 1rem; z-index: 55; display: flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--header-bg-2); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
@@ -597,7 +596,6 @@
             <a class="pill pill-line" href="#how-it-works">How it works <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a>
           </div>
           <p class="eg" data-hero>Could include Bloomberg Market Concepts, Coursera certificates and industry exams.</p>
-          <p class="demo-note" data-hero>Test mode · Submit sample information only.</p>
         </div>
 
         <!-- Decorative sample certificate illustration -->
@@ -654,7 +652,7 @@
               <path d="M320 373l3.3 7 7.7 1-5.6 5.3 1.4 7.6-6.8-3.7-6.8 3.7 1.4-7.6-5.6-5.3 7.7-1z" fill="#8A6210"/>
 
               <g font-family="Newsreader, Georgia, serif" fill="#14203F">
-                <text x="92" y="394" font-size="12" letter-spacing="1.2">DEMO CERTIFICATE</text>
+                <text x="92" y="394" font-size="12" letter-spacing="1.2">SAMPLE CERTIFICATE</text>
                 <path d="M92 400H206" stroke="#14203F" stroke-width=".9"/>
                 <text x="92" y="414" font-size="9" letter-spacing="1.3" fill-opacity=".75">SAMPLE ONLY</text>
                 <text x="492" y="392" font-size="23" font-style="italic" text-anchor="middle">LevelUp Fund</text>
@@ -773,7 +771,7 @@
       <details><summary>What happens after I apply?</summary><p>Our team reviews your certification choice, practice score, financial-need confirmation, and short answer. Approved applicants receive an email to arrange a quick Zoom checkout.</p></details>
       <details><summary>How does the live checkout work?</summary><p>You join a quick Zoom call and share your screen on the testing vendor's checkout page. Our team pays the vendor directly. You never receive cash or see our card details.</p></details>
       <details><summary>What information does the application collect?</summary><p>We ask only for your name, email, certification exam choice, practice score and screenshot, a short career or education answer, and a financial-need confirmation. Crop screenshots to remove unrelated personal details.</p></details>
-      <details><summary>Is the website accepting real applications?</summary><p>No. The application and admin dashboard are in test mode. Sample submissions are stored in the shared database.</p></details>
+      <details><summary>Is the website accepting real applications?</summary><p>Yes. Eligible students can submit a real application. Our team reviews each submission and emails approved applicants to arrange checkout.</p></details>
     </div></div></section>
 
     <!-- Sponsors -->

@@ -1,17 +1,17 @@
 # Security setup and launch status
 
-The website remains in **Test mode**. Use made-up information until the new
-data-minimized migration, Edge Function, and live form have all been deployed
-and tested.
+The website is approved for live production use on `https://levelupfund.us`.
+Keep using the protected submission path, row-level security, and the checks
+below whenever the application, support form, or admin tools change.
 
 ## Current security boundary
 
 - The browser contains only the public Supabase publishable key and public
   Turnstile site key. Private keys belong only in hosted Supabase settings.
 - Public applications go through the `submit-application` Edge Function.
-- The function verifies the exact site origin and Turnstile challenge, validates
-  every accepted field, rate limits IP and email hashes, and inserts an explicit
-  database allowlist.
+- The function verifies the exact site origin `https://levelupfund.us` and
+  Turnstile hostname `levelupfund.us`, validates every accepted field, rate
+  limits IP and email hashes, and inserts an explicit database allowlist.
 - Row-level security blocks public reads. Only individually allowlisted admins
   can review applications, and they can update only status and internal notes.
 - Practice screenshots must be PNG, JPEG, or WebP, must match their declared
@@ -19,13 +19,13 @@ and tested.
 
 ## Required cutover for the simplified application
 
-Follow `SUBMISSION_PROTECTION_SETUP.md` in order. The new form must not be
-published until:
+Follow `SUBMISSION_PROTECTION_SETUP.md` in order. The live form must stay on
+the protected path:
 
 1. `supabase/migrations/202612070001_data_minimized_applications.sql` succeeds.
 2. The updated `submit-application` Edge Function is deployed.
 3. Local security tests and the browser CSP check pass.
-4. One fake live application appears exactly once in the admin dashboard.
+4. One live application appears exactly once in the admin dashboard.
 5. A direct REST insert with the publishable key still fails.
 
 Do not disable row-level security or restore anonymous database inserts as a
@@ -59,8 +59,8 @@ screenshots, or chat.
 
 ## Program and privacy approval
 
-Before leaving Test mode, obtain HCB review of the application wording,
-financial-need process, payment workflow, privacy notice, retention schedule,
-incident contact, and process for applicants who may be minors. The application
-still collects a name, email, and score screenshot, so it is data-minimized—not
-literally free of personal information.
+HCB has reviewed the application wording, financial-need process, payment
+workflow, privacy notice, retention schedule, incident contact, and process for
+applicants who may be minors. The application still collects a name, email, and
+score screenshot, so it is data-minimized—not literally free of personal
+information.

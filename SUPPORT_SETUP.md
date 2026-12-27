@@ -1,8 +1,8 @@
 # Protected support inbox setup
 
-The support page, policies, admin inbox, database migration, and Edge Function are included in the repository. The public support form is deliberately disabled until the server pieces pass these checks. The grant application remains available and unchanged.
+The support page, policies, admin inbox, database migration, and Edge Function are included in the repository. The public support form stays enabled only while the server pieces pass these checks. The grant application remains available.
 
-Keep the website in **test mode** and use made-up information throughout setup.
+Use made-up information for setup tests so sample records stay easy to identify and delete.
 
 ## Stage 1: install the support inbox migration
 
@@ -32,7 +32,7 @@ Choose **Yes** when asked to deploy to production. The Docker warning can be ign
 Run these PowerShell commands one at a time. The key below is the public browser key, not a private secret.
 
 ```powershell
-$headers = @{ Origin = 'https://ssreeramsetty11.github.io'; apikey = 'sb_publishable_tzUtJTh-lJMS1M1qk459VA_JwTgRRvN' }
+$headers = @{ Origin = 'https://levelupfund.us'; apikey = 'sb_publishable_tzUtJTh-lJMS1M1qk459VA_JwTgRRvN' }
 ```
 
 ```powershell
@@ -61,8 +61,8 @@ Only after Stage 3 passes:
 1. Change `SUPPORT_REQUESTS_ENABLED` in `src/supabase-config.js` from `false` to `true`.
 2. Run `npm run test:security` and `npm run check:security`.
 3. Commit, push, and wait for GitHub Pages to deploy.
-4. Open `https://ssreeramsetty11.github.io/LevelUp-Fund/support.html`.
-5. Submit one made-up support question and complete Turnstile.
+4. Open `https://levelupfund.us/support.html`.
+5. Submit one sample support question and complete Turnstile.
 6. Confirm it appears exactly once for both administrators.
 7. Change its status and save an admin note.
 8. Test **Prepare reply**, then delete the sample request.

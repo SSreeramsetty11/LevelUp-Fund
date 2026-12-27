@@ -11,6 +11,11 @@
   <title>Apply for a Grant | The LevelUp Fund</title>
   <meta name="description" content="Apply for a LevelUp Fund grant that covers certification and credential fees for eligible students.">
   <meta name="theme-color" content="#0B1120">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apply for a Grant | The LevelUp Fund">
+  <meta property="og:description" content="Apply for a LevelUp Fund grant that covers certification and credential fees for eligible students.">
+  <meta property="og:url" content="https://levelupfund.us/apply.html">
+  <link rel="canonical" href="https://levelupfund.us/apply.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5C85C'/%3E%3Cpath d='m10 17 6-6 6 6M10 23l6-6 6 6' fill='none' stroke='%23101C35' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -159,8 +164,6 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
     .eg { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.75rem; font-size: .8rem; color: var(--faint); }
     .eg .tag { padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--fill); color: var(--muted); }
-    .demo-note { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .25rem .75rem; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; color: var(--faint); background: var(--fill); }
-
     .hero-visual { position: relative; max-width: 31rem; width: 100%; margin-inline: auto; padding: 1.5rem 1rem; }
     .hero-visual::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,200,92,.22), transparent); filter: blur(30px); }
     .voucher-wrap { filter: drop-shadow(0 30px 38px var(--voucher-shadow)); rotate: -2.5deg; perspective: 900px; }
@@ -313,7 +316,7 @@
     .nav-apply { border-radius: 999px; }
 
     /* Frosted pills, chips and round buttons */
-    .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
+    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
       background: var(--glass-bg-2); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
       border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 20px -14px rgba(0,0,0,.4);
     }
@@ -420,18 +423,18 @@
     @media (prefers-reduced-motion: reduce) { dialog { scale: 1; filter: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
     /* Higher contrast: near-solid surfaces with a defined border. */
     @media (prefers-contrast: more) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
       .ambient { display: none; }
       .card p, .rule p, .process-row p, .faq details p, .lede { color: var(--text); }
     }
 
     @media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
     @media (prefers-reduced-transparency: reduce) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
       .ambient { display: none; }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .demo-note, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
     }
 
     /* TEMP-THEME-TOGGLE */
@@ -507,8 +510,7 @@
     .card .icon-tile { transition: scale .2s var(--ease-out); }
     @media (hover: hover) and (pointer: fine) { .card .icon-tile:hover { scale: 1.1; } .pill:hover { scale: 1.03; transition-timing-function: var(--ease-out); transition-duration: .18s; } }
     /* Plain text where there were capsules. */
-    .eg, .demo-note { color: var(--muted); font-size: .875rem; }
-    .demo-note { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .eg { color: var(--muted); font-size: .875rem; }
 
 </style>
   <script>
@@ -569,19 +571,9 @@
           class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/30 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none sm:p-8"
           novalidate
         >
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xl font-bold">Grant application</h3>
-              <p class="mt-1 text-sm text-slate-400">All fields are required. Applicants must have earned at least 85% on a practice exam.</p>
-            </div>
-
-            <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-              Demo only
-            </span>
-          </div>
-
-          <div class="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
-            Test mode: use made-up information only. Submissions are sent to the shared database for testing.
+          <div>
+            <h3 class="text-xl font-bold">Grant application</h3>
+            <p class="mt-1 text-sm text-slate-400">All fields are required. Applicants must have earned at least 85% on a practice exam.</p>
           </div>
 
           <div

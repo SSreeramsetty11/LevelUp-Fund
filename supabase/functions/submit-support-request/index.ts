@@ -1,5 +1,5 @@
-const ALLOWED_ORIGIN = "https://ssreeramsetty11.github.io";
-const EXPECTED_TURNSTILE_HOSTNAME = "ssreeramsetty11.github.io";
+const ALLOWED_ORIGIN = "https://levelupfund.us";
+const EXPECTED_TURNSTILE_HOSTNAME = "levelupfund.us";
 const EXPECTED_TURNSTILE_ACTION = "support_submit";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const MAX_BODY_BYTES = 16 * 1024;
