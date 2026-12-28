@@ -1,6 +1,6 @@
-# Shared admin setup (test mode)
+# Shared admin setup
 
-This branch is for testing. The application and dashboard use Supabase only after the database migration below is installed. Do not collect real applications until authentication, row-level security, and the full workflow have been tested.
+The application and dashboard use Supabase after the database migration below is installed. Collect real applications only after authentication, row-level security, and the full workflow have been tested.
 
 ## Database
 
@@ -21,18 +21,21 @@ The site uses only a public publishable key. The database's row-level security�
 
 ## Verification before use
 
-- Test with sample data only. Sign in as two separately invited and authorized admins; check that they can view and update the same pending, approved, and rejected applications and the same sponsors and team profiles.
+- Sign in as two separately invited and authorized admins; check that they can view and update the same pending, approved, and rejected applications and the same sponsors and team profiles.
 - Confirm an unauthenticated visitor and an authenticated non-admin cannot read or change application records or modify sponsors and team profiles. Confirm a public visitor can only submit an application and read public sponsor and team information.
 - Confirm logout and a reload prevent access until the admin signs in again, and check failures are shown rather than silently reported as successful.
-- The current demo stores old sample records in each browser. Those records are not automatically migrated into the shared database.
+- Older sample records stored only in a browser are not automatically migrated into the shared database.
 - Test the public submission path, spam controls, backup and retention settings, privacy notice, admin onboarding and recovery, and error handling before accepting real applications. The current branch does not provide automated decision emails, an abuse-prevention system, or a migration tool.
 
-## Age eligibility
+## Applicant eligibility
 
-The fund's policy is that applicants must be at least 14. The application uses a self-attestation; it does not independently verify age. The additional migration `supabase/migrations/202611110001_age_confirmation.sql` must be applied after the initial migration to require this confirmation for new submissions. Existing sample records remain reviewable and display “Not recorded.” A caller could submit a false affirmation directly, so this is not identity or age verification. Teenagers may still be minors; consult Hack Club Bank about applicable privacy and consent requirements before accepting real applications.
+The current simplified form does not request a birth date or identity document.
+If the program keeps a minimum-age rule, publish it clearly and follow the HCB-
+reviewed privacy and consent process. Turnstile and an email address do not
+verify a person's age or identity.
 
 Inter font files are served locally. Tailwind CSS, the Supabase client CDN, and Supabase still receive requests as part of operating the site; assess those services when preparing the privacy notice.
 
-## Password recovery in the test version
+## Password recovery
 
-In Supabase **Authentication → URL Configuration → Redirect URLs**, add the exact URL `http://localhost:8765/reset-password.html` for local testing. Do not replace existing redirect URLs. In production, add the actual HTTPS URL ending in `/reset-password.html` and review the allowlist before enabling recovery. The user enters their own email at the admin login and clicks **Forgot password?**. The email link must be opened in the browser and the new password entered on the reset page; do not share passwords, reset links, or tokens. Email delivery and the recovery flow need testing with an actual authorized account before launch.
+In Supabase **Authentication → URL Configuration**, set the Site URL to `https://levelupfund.us` and add the exact production redirect URL `https://levelupfund.us/reset-password.html`. For local testing, also add `http://localhost:8765/reset-password.html`. Do not replace existing redirect URLs that are still needed. The user enters their own email at the admin login and clicks **Forgot password?**. The email link must be opened in the browser and the new password entered on the reset page; do not share passwords, reset links, or tokens. Email delivery and the recovery flow need testing with an actual authorized account.

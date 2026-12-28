@@ -72,8 +72,8 @@ if (/SUPABASE_(?:SERVICE_ROLE|SECRET)_KEY\s*=|TURNSTILE_SECRET_KEY\s*=|RATE_LIMI
 }
 const submissionFunction = readFileSync('supabase/functions/submit-application/index.ts', 'utf8');
 for (const requiredBoundary of [
-  'https://ssreeramsetty11.github.io',
-  'ssreeramsetty11.github.io',
+  'https://levelupfund.us',
+  'levelupfund.us',
   'application_submit',
   'levelup_take_submission_slot',
   'resolution=ignore-duplicates,return=minimal'
@@ -84,8 +84,8 @@ for (const requiredBoundary of [
 }
 const supportFunction = readFileSync('supabase/functions/submit-support-request/index.ts', 'utf8');
 for (const requiredBoundary of [
-  'https://ssreeramsetty11.github.io',
-  'ssreeramsetty11.github.io',
+  'https://levelupfund.us',
+  'levelupfund.us',
   'support_submit',
   'support_ip',
   'support_email',
