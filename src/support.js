@@ -9,7 +9,6 @@ import {
 
 const form = document.getElementById("support-form");
 const formError = document.getElementById("support-error");
-const setupNotice = document.getElementById("support-setup-notice");
 const successDialog = document.getElementById("support-success-dialog");
 const submitButton = form.querySelector('button[type="submit"]');
 const messageField = document.getElementById("support-message");
@@ -47,9 +46,9 @@ function showError(message, field) {
 }
 
 if (!SUPPORT_REQUESTS_ENABLED) {
-  setupNotice.hidden = false;
   submitButton.disabled = true;
-  submitButton.textContent = "Support form is being set up";
+  submitButton.textContent = "Support is temporarily unavailable";
+  showError("Support requests are temporarily unavailable. Please try again later.");
 } else {
   captcha.prepare();
 }
@@ -59,7 +58,7 @@ form.addEventListener("submit", async (event) => {
   formError.classList.add("hidden");
   formError.textContent = "";
   if (!SUPPORT_REQUESTS_ENABLED) {
-    showError("The support form is still being set up. Please try again later.");
+    showError("Support requests are temporarily unavailable. Please try again later.");
     return;
   }
 

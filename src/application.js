@@ -217,8 +217,8 @@ grantForm.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 
-  document.getElementById("success-title").textContent = "Test application submitted";
-  document.getElementById("success-message").textContent = "The sample application was submitted for review.";
+  document.getElementById("success-title").textContent = "Application submitted";
+  document.getElementById("success-message").textContent = "Thank you. Our team will review your application and email you with next steps.";
   grantForm.reset();
   submissionId = makeId();
   updateCareerImpactCount();
