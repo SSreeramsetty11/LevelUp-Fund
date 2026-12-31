@@ -1,16 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-JelB98EMU5fWR3TmuMzb40MlCas0oP/u+1I86nyC7es='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-VQbmJ2Afh/e9Tc7a/eKG1LRr9QEytKjeyUKXi6LB+jY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
 
   <title>The LevelUp Fund | Certification Grants for Students</title>
   <meta name="description" content="The LevelUp Fund covers certification and credential fees for eligible students, from industry exams to platform certificates. See how grants work and apply." />
-  <meta name="theme-color" content="#0B1120" />
+  <meta name="theme-color" content="#F8F7F2" />
+  <script>
+    /* Light by default; follow the visitor's system colour scheme and keep the browser bar colour in step. */
+    (function () {
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      function apply() {
+        var dark = !!(mq && mq.matches), root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.classList.toggle('dark', dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+      }
+      apply();
+      if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The LevelUp Fund" />
   <meta property="og:description" content="The LevelUp Fund covers certification and credential fees for eligible students, from industry exams to platform certificates. See how grants work and apply." />
@@ -37,7 +52,7 @@
   <link rel="stylesheet" href="assets/fonts/current-design.css" />
 
   <style>
-    :root {
+    :root, html[data-theme="light"] .tone-invert {
       color-scheme: dark;
       /* Dark: page #0B1120, cards #131D30, hover #1B2940, text #F1F4F9, secondary #A8B4C7, borders #2A3850 */
       --page: #0B1120; --bg-2: #0F192C; --surface: #131D30; --surface-2: #1B2940;
@@ -73,7 +88,7 @@
       --ease-out: cubic-bezier(.22,1,.36,1);
       --font-display: "Newsreader", Georgia, "Times New Roman", serif;
     }
-    html[data-theme="light"] {
+    html[data-theme="light"], html:not([data-theme="light"]) .tone-invert {
       color-scheme: light;
       /* Light: page #F8F7F2, cards #FFFFFF, hover #F0F1EB, text #101C35, secondary #596579, borders #E2E5EA, links #7D5C0C */
       --page: #F8F7F2; --bg-2: #F0F1EB; --surface: #FFFFFF; --surface-2: #F0F1EB;
@@ -105,7 +120,7 @@
       --alt-bg: rgba(240,241,235,.5);
     }
     /* Illustration and footer keep their dark look in both themes */
-    .hero-visual, footer { --text: #F1F4F9; --muted: #A8B4C7; --faint: #8D9AB0; --accent: #F5C85C; --link: #F5C85C; --line: #2A3850; --line-2: #3A4C6B; --dot: #F5C85C; --brand-dot: #F5C85C; --tile-bg: rgba(245,200,92,.1); --tile-ring: rgba(245,200,92,.28); --glass-bg: rgba(19,29,48,.55); --glass-bg-2: rgba(19,29,48,.4); --glass-border: rgba(255,255,255,.12); --glass-hi: rgba(255,255,255,.18); --glass-lo: rgba(0,0,0,.28); --glass-shadow: 0 22px 44px -24px rgba(0,0,0,.65); --sheen-1: rgba(255,255,255,.1); --sheen-2: rgba(255,255,255,.03); color: var(--text); }
+    .hero-visual, footer { --text: #F1F4F9; --muted: #A8B4C7; --muted-strong: #C9D2E0; --faint: #8D9AB0; --accent: #F5C85C; --link: #F5C85C; --line: #2A3850; --line-2: #3A4C6B; --dot: #F5C85C; --brand-dot: #F5C85C; --tile-bg: rgba(245,200,92,.1); --tile-ring: rgba(245,200,92,.28); --glass-bg: rgba(19,29,48,.55); --glass-bg-2: rgba(19,29,48,.4); --glass-border: rgba(255,255,255,.12); --glass-hi: rgba(255,255,255,.18); --glass-lo: rgba(0,0,0,.28); --glass-shadow: 0 22px 44px -24px rgba(0,0,0,.65); --sheen-1: rgba(255,255,255,.1); --sheen-2: rgba(255,255,255,.03); color: var(--text); }
     html { scroll-padding-top: 6rem; }
     body { font-family: "Public Sans", system-ui, sans-serif; background: var(--page); color: var(--text); -webkit-font-smoothing: antialiased; }
     h1, h2, h3 { text-wrap: balance; }
@@ -304,7 +319,7 @@
     .site-header .wordmark, .nav-link, .nav-apply, .menu-btn { white-space: nowrap; }
 
     /* Frosted pills, chips and round buttons */
-    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
+    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next {
       background: var(--glass-bg-2); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
       border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 20px -14px rgba(0,0,0,.4);
     }
@@ -313,7 +328,7 @@
     .chip { background: #131D30; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 30px -8px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18); }
 
     /* Glossy gold "gel" buttons */
-    .pill-brand, .brand-mark, .temp-theme button[aria-pressed="true"] { background: var(--gold-grad); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 8px 22px -10px rgba(190,140,30,.8), 0 0 0 1px rgba(16,28,53,.08); }
+    .pill-brand, .brand-mark { background: var(--gold-grad); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 8px 22px -10px rgba(190,140,30,.8), 0 0 0 1px rgba(16,28,53,.08); }
     #apply button[type=submit] { background: var(--gold-grad) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 10px 24px -12px rgba(190,140,30,.9), 0 0 0 1px rgba(16,28,53,.08); }
 
     .footer-band { background: radial-gradient(34rem 18rem at 90% 0%, rgba(245,200,92,.2), transparent 65%), linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25); }
@@ -447,7 +462,7 @@
     /* Sponsors empty state: no carousel arrows or empty track until there is something to scroll. */
     #sponsors:has(#sponsor-empty:not(.hidden)) :is(#sponsors-prev, #sponsors-next, #sponsor-track) { display: none; }
     /* Light theme: the navy footer starts on a clean rounded edge instead of a grey fade. */
-    html[data-theme="light"] footer::before { -webkit-mask-image: none; mask-image: none; border-radius: 2rem 2rem 0 0; }
+    html[data-theme="light"] footer::before { -webkit-mask-image: none; mask-image: none; }
     /* Very narrow screens: the header stays on one row without overflowing. */
     @media (max-width: 359px) {
       .site-header { padding-inline: .5rem; }
@@ -460,18 +475,18 @@
     @media (prefers-reduced-motion: reduce) { dialog { scale: 1; filter: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
     /* Higher contrast: near-solid surfaces with a defined border. */
     @media (prefers-contrast: more) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
       .ambient { display: none; }
       .card p, .rule p, .process-row p, .faq details p, .lede { color: var(--text); }
     }
 
     @media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
     @media (prefers-reduced-transparency: reduce) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
       .ambient { display: none; }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card { background: var(--card-bg) !important; }
     }
 
 
@@ -505,12 +520,36 @@
     /* Plain text where there were capsules. */
     .eg { color: var(--muted); font-size: .875rem; }
 
-    /* TEMP-THEME-TOGGLE */
-    .temp-theme { position: fixed; right: 1rem; bottom: 1rem; z-index: 55; display: flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--header-bg-2); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
-    .temp-theme button { min-height: 2.5rem; min-width: 4rem; padding: 0 1rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--muted); transition: background-color .15s ease, color .15s ease, scale .15s ease; }
-    .temp-theme button:active { scale: .96; }
-    .temp-theme button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
-
+    /* ---------- Richer layer (inspired by GlassReady): soft cards ---------- */
+    .process-row > .icon-tile, .fit > .icon-tile, .rule > .icon-tile { place-items: start; align-self: flex-start; }
+    .rule.card { align-items: flex-start; }
+    .process-row.card, .rule.card, .fit.card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--card-shadow); padding: 1.5rem; }
+    html[data-theme="light"] .process-row.card, html[data-theme="light"] .fit.card { border-color: rgba(16,28,53,.06); }
+    .rule.card:first-child { padding: 1.5rem; }
+    .process-list { gap: 1.25rem; }
+    .fit-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.25rem; margin-top: 3rem; }
+    @media (min-width: 48rem) { .fit-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    .fit h3 { margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
+    .fit p { margin-top: .6rem; color: var(--muted-strong); font-size: .94rem; line-height: 1.7; }
+    .fit .icon-tile { color: var(--accent); }
+    .faq-list { border-radius: 1.25rem; }
+    /* ---------- Tonal sections, golden ratio split: about 62% page colour, 38% accents (one inverse section, one blue band, the footer) ---------- */
+    :root { --tone-blue: linear-gradient(160deg, #1E2D4D 0%, #162340 55%, #111B33 100%); }
+    html[data-theme="light"] { --tone-blue: linear-gradient(160deg, #BFD0FF 0%, #D6E2FF 55%, #E7EEFF 100%); }
+    .tone-invert, .tone-blue { position: relative; color: var(--text); }
+    .tone-invert { background: var(--page); }
+    .tone-blue { background: var(--tone-blue); }
+    .tone-invert .card, .tone-blue .card { box-shadow: var(--card-shadow); }
+    html:not([data-theme="light"]) .tone-blue { --card-bg: #0F1A31; --line: #2C3E63; }
+    #faq { background: var(--bg-2); }
+    #sponsors { background: none; }
+    /* Secondary text is darker on the light blue bands so it stays easy to read. */
+    html[data-theme="light"] .tone-blue { --muted: #3E4A60; }
+    /* The menu bar is nearly solid, so text scrolling underneath never shows through it. */
+    .site-header > nav, .site-header.is-scrolled > nav { background: var(--header-bg-2); }
+    .site-header > nav::before { display: none; }
+    .marquee { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    footer::before { -webkit-mask-image: none; mask-image: none; }
     /* ---------- Typography: Newsreader (display) + Public Sans (body) ---------- */
     .display, .section h2, .hero h1, footer .footer-cta, #apply h2, #sponsors h2, .process-row h3, .mobile-menu a, .process-row .num { font-family: var(--font-display); font-optical-sizing: auto; }
     .hero h1 { max-width: 14ch; font-size: clamp(3rem,6.8vw,6rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.02; }
@@ -680,14 +719,14 @@
       <p class="marquee-label">Examples of what the fund can help cover</p>
       <div class="marquee-viewport">
         <div class="marquee-track">
-          <ul class="marquee-set" role="list"><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Industry exams</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span>Professional certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Online courses</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span>Bloomberg Market Concepts</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Coursera certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Licensing exams</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Skills assessments</span></li></ul>
-          <ul class="marquee-set" role="presentation" aria-hidden="true"><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Industry exams</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span>Professional certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Online courses</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span>Bloomberg Market Concepts</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Coursera certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Licensing exams</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Skills assessments</span></li></ul>
+          <ul class="marquee-set" role="list"><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span>Bloomberg Market Concepts</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>CompTIA A+</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>AWS Cloud Practitioner</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span>Google Career Certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Microsoft Azure Fundamentals</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Microsoft Office Specialist</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Cisco CCST</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Coursera Professional Certificates</span></li></ul>
+          <ul class="marquee-set" role="presentation" aria-hidden="true"><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span>Bloomberg Market Concepts</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>CompTIA A+</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>AWS Cloud Practitioner</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span>Google Career Certificates</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Microsoft Azure Fundamentals</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Microsoft Office Specialist</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Cisco CCST</span></li><li class="marquee-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span>Coursera Professional Certificates</span></li></ul>
         </div>
       </div>
     </section>
 
     <!-- Mission -->
-    <section class="section" aria-label="Our mission">
+    <section class="section tone-invert" aria-label="Our mission">
       <div class="wrap mission-grid">
         <div data-reveal>
           <p class="eyebrow">About the fund</p>
@@ -700,15 +739,11 @@
           <figure class="photo-slot mission-photo" data-photo="off"><img data-src="assets/images/mission-students.jpg" alt="Students studying together" width="1600" height="1000" decoding="async"></figure>
           <figure class="mission-art">
             <svg viewBox="0 0 400 250" role="img" aria-label="Four rising steps from Study to Certified, with the fee step highlighted in gold as covered by the fund.">
-              <defs>
-                <linearGradient id="stepFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--step-a)"/><stop offset="1" style="stop-color:var(--step-b)"/></linearGradient>
-                <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C85C"/><stop offset="1" stop-color="#F5C85C"/></linearGradient>
-              </defs>
               <path d="M18 225h364" style="stroke:var(--line-2)"/>
-              <rect x="22" y="170" width="84" height="55" rx="10" fill="url(#stepFill)" class="stair-step"/>
-              <rect x="110" y="128" width="84" height="97" rx="10" fill="url(#stepFill)" class="stair-step"/>
-              <rect x="198" y="86" width="84" height="139" rx="10" fill="url(#goldFill)" style="stroke:var(--gold-stroke)"/>
-              <rect x="286" y="44" width="84" height="181" rx="10" fill="url(#stepFill)" class="stair-step"/>
+              <rect x="22" y="170" width="84" height="55" rx="10" style="fill:var(--step-a)" class="stair-step"/>
+              <rect x="110" y="128" width="84" height="97" rx="10" style="fill:var(--step-a)" class="stair-step"/>
+              <rect x="198" y="86" width="84" height="139" rx="10" fill="#F5C85C" style="stroke:var(--gold-stroke)"/>
+              <rect x="286" y="44" width="84" height="181" rx="10" style="fill:var(--step-a)" class="stair-step"/>
               <g class="stair-label" font-family="Public Sans, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
                 <text x="64" y="205" >Study</text>
                 <text x="152" y="205" >Practice</text>
@@ -727,13 +762,23 @@
     </section>
 
     <!-- How it works -->
-    <section id="how-it-works" class="section section-alt scroll-mt-24"><div class="wrap">
+    <section id="how-it-works" class="section scroll-mt-24"><div class="wrap">
       <div class="section-head" data-reveal><p class="eyebrow">How it works</p><h2>Four steps from application to certification.</h2><p class="lede">A simple process with no cash transfers and no card details shared.</p></div>
       <div class="process-list">
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><h3><span class="sr-only">Step 1: </span>Submit your application</h3><p>Share your certification choice, practice score screenshot, and a short answer about how the certification will help your career or education.</p><span class="badge"><span>Short application</span></span></article>
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3><span class="sr-only">Step 2: </span>We review your application</h3><p>Our team reviews your financial-need confirmation, goals, and practice exam score. A score of at least <strong>85%</strong> is required.</p><span class="badge"><span>85% minimum</span></span></article>
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><h3><span class="sr-only">Step 3: </span>Join a live checkout</h3><p>If approved, you'll join a quick Zoom call and share your screen at the testing vendor's checkout. Our team pays the testing vendor directly—no cash transfers and no card details shared.</p><span class="badge"><span>Direct vendor payment</span></span></article>
         <article class="process-row card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3><span class="sr-only">Step 4: </span>Take your certification exam</h3><p>Complete your exam and keep building toward your career or education goals.</p><span class="badge"><span>Your next step</span></span></article>
+      </div>
+    </div></section>
+
+    <!-- Who can apply -->
+    <section id="eligibility" class="section tone-blue scroll-mt-24"><div class="wrap">
+      <div class="section-head" data-reveal><p class="eyebrow">Eligibility</p><h2>Who can apply.</h2><p class="lede">Applicants must be at least 14 years old. You're a good fit if all three of these are also true.</p></div>
+      <div class="fit-grid">
+        <article class="fit card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>The fee is out of reach</h3><p>You can't afford the exam fee out of pocket, and you confirm that when you apply.</p></article>
+        <article class="fit card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>You scored 85% or higher</h3><p>You've taken a practice exam and can upload a screenshot that shows the score and the exam name.</p></article>
+        <article class="fit card" data-reveal><span class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span><h3>The exam is a real credential</h3><p>Industry exams and platform certificates, such as Bloomberg Market Concepts or Coursera, can qualify.</p></article>
       </div>
     </div></section>
 
@@ -973,7 +1018,7 @@
               Applications
             </h3>
 
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p class="mt-1 text-sm text-slate-400">
               Review entries, including past approved and rejected applications, add internal notes, and prepare a decision email.
             </p>
           </div>
@@ -1000,7 +1045,7 @@
       <!-- Support inbox -->
       <section class="mt-12" aria-labelledby="support-inbox-heading">
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div><h3 id="support-inbox-heading" class="text-xl font-bold">Support inbox</h3><p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Questions submitted through the protected public support form.</p></div>
+          <div><h3 id="support-inbox-heading" class="text-xl font-bold">Support inbox</h3><p class="mt-1 text-sm text-slate-400">Questions submitted through the protected public support form.</p></div>
           <label class="text-sm font-semibold">Filter:<select id="support-status-filter" class="ml-2 rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900"><option value="All">All requests</option><option value="Open">Open</option><option value="In progress">In progress</option><option value="Resolved">Resolved</option></select></label>
         </div>
         <div id="support-request-list" class="mt-5 space-y-4"></div>
@@ -1008,7 +1053,7 @@
 
       <section class="mt-12" aria-labelledby="team-heading">
         <h3 id="team-heading" class="text-xl font-bold">Manage the team</h3>
-        <p class="mt-2 text-sm text-slate-500">Profiles and headshots are shared with visitors. Use the controls below to edit or remove an existing team member.</p>
+        <p class="mt-2 text-sm text-slate-400">Profiles and headshots are shared with visitors. Use the controls below to edit or remove an existing team member.</p>
         <form id="team-form" class="mt-5 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-2">
           <input id="team-id" type="hidden">
           <label class="text-sm font-semibold">Name<input id="team-name" maxlength="100" required class="mt-2 w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 dark:border-slate-700"></label>
@@ -1028,7 +1073,7 @@
           Manage sponsors
         </h3>
 
-        <p class="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p class="mt-1 text-sm leading-6 text-slate-400">
           Add a sponsor name and logo. Changes appear for all visitors.
         </p>
 
@@ -1599,7 +1644,7 @@
           image.loading = "lazy";
           screenshot.append(image);
         } else {
-          screenshot.append(createElement("p", "mt-1 text-sm text-slate-500", "Not provided"));
+          screenshot.append(createElement("p", "mt-1 text-sm text-slate-400", "Not provided"));
         }
 
         const editArea = createElement("div", "mt-5 grid gap-4 border-t border-slate-200 pt-5 dark:border-slate-800 sm:grid-cols-2");
