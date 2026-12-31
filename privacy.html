@@ -1,19 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-/p2fj4uvR/UT9EDAscniSbwtqPl4imWaDLTyQfTcyA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
-  <title>Privacy Policy | The LevelUp Fund</title><meta name="description" content="Privacy Policy for The LevelUp Fund."><meta name="theme-color" content="#0B1120"><meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy | The LevelUp Fund"><meta property="og:description" content="Privacy Policy for The LevelUp Fund."><meta property="og:url" content="https://levelupfund.us/privacy.html"><link rel="canonical" href="https://levelupfund.us/privacy.html">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-/p2fj4uvR/UT9EDAscniSbwtqPl4imWaDLTyQfTcyA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+  <title>Privacy Policy | The LevelUp Fund</title><meta name="description" content="Privacy Policy for The LevelUp Fund."><meta name="theme-color" content="#F8F7F2"><meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy | The LevelUp Fund"><meta property="og:description" content="Privacy Policy for The LevelUp Fund."><meta property="og:url" content="https://levelupfund.us/privacy.html"><link rel="canonical" href="https://levelupfund.us/privacy.html">
+  <script>
+    /* Light by default; follow the visitor's system colour scheme and keep the browser bar colour in step. */
+    (function () {
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      function apply() {
+        var dark = !!(mq && mq.matches), root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.classList.toggle('dark', dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+      }
+      apply();
+      if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5C85C'/%3E%3Cpath d='m10 17 6-6 6 6M10 23l6-6 6 6' fill='none' stroke='%23101C35' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Public Sans","system-ui","sans-serif"]}}}};</script>
   <link rel="stylesheet" href="assets/fonts/current-design.css">
-  <style>:root{color-scheme:dark;--page:#0B1120;--surface:#131D30;--text:#F1F4F9;--muted:#A8B4C7;--gold:#F5C85C;--line:#2A3850;--on-gold:#101C35}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font-family:"Public Sans",system-ui,sans-serif}.brand,h1{font-family:"Newsreader",Georgia,serif}.brand-mark{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.7rem;background:var(--gold);color:var(--on-gold)}.icon{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.policy h2{margin-top:2.5rem;font-size:1.35rem;font-weight:800}.policy h3{margin-top:1.5rem;font-weight:800}.policy p,.policy li{color:var(--muted);line-height:1.8}.policy ul{margin-top:.75rem;list-style:disc;padding-left:1.4rem}.policy a{color:var(--gold);text-decoration:underline}.skip{position:fixed;top:.75rem;left:.75rem;z-index:50;translate:0 -200%;border-radius:.75rem;background:var(--gold);color:var(--on-gold);padding:.65rem 1rem;font-weight:700}.skip:focus{translate:0 0}</style>
+  <link rel="stylesheet" href="assets/site-pages.css">
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <header class="border-b border-slate-800"><nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8" aria-label="Main navigation"><a href="index.html" class="flex items-center gap-2.5 font-bold"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6"/><path d="m6 19 6-6 6 6"/></svg></span><span class="brand text-xl">The LevelUp Fund<span class="text-amber-300">.</span></span></a><a href="index.html" class="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold">Home</a></nav></header>
-  <main id="main" class="policy mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20" tabindex="-1">
-    <p class="text-xs font-bold uppercase tracking-[.18em] text-amber-300">Privacy</p><h1 class="mt-4 text-4xl font-semibold sm:text-6xl">Privacy Policy</h1><p class="mt-4 text-sm text-slate-400">Last updated December 27, 2026</p>
+  <header class="site-header"><nav aria-label="Main navigation"><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6"/><path d="m6 19 6-6 6 6"/></svg></span><span class="wordmark">The LevelUp Fund<span class="brand-dot">.</span></span></a><a href="index.html" class="btn btn-line">Home</a></nav></header>
+  <main id="main" tabindex="-1">
+    <div class="band"><div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20"><p class="eyebrow">Privacy</p><h1 class="title">Privacy Policy</h1><p class="meta">Last updated December 27, 2026</p></div></div>
+    <div class="policy mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-16">
     <h2>1. Who we are</h2><p>The LevelUp Fund is a student-led microfund intended to help eligible students pay certification and credential fees. This policy explains how the fund handles information submitted through its website and admin tools.</p>
     <h2>2. Information we collect</h2>
     <h3>Grant applications</h3><ul><li>Full name and email address.</li><li>Certification exam choice.</li><li>Practice test score and a screenshot supporting that score.</li><li>A short answer about how the certification will help the applicant's career or education.</li><li>Confirmation that the applicant cannot afford the exam fee out of pocket and earned at least 85% on a practice exam.</li><li>Application status and internal administrator notes created during review.</li></ul>
@@ -30,7 +46,8 @@
     <h2>9. Security</h2><p>We use HTTPS, individual administrator accounts, access controls, row-level database security, bot checks, rate limits, validation, and restricted server-side submission paths. No system is perfectly secure, so do not submit passwords, bank information, or extra personal information the forms do not request.</p>
     <h2>10. Policy changes</h2><p>We may update this policy when the program, providers, or legal requirements change. We will change the date above and publish material changes before they apply.</p>
     <h2>11. Contact</h2><p>Submit privacy and support questions through the <a href="support.html">LevelUp Fund support form</a>.</p>
+    </div>
   </main>
-  <footer class="border-t border-slate-800 px-5 py-10 text-sm text-slate-400"><div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-5 sm:px-3"><p class="max-w-2xl">The LevelUp Fund is fiscally sponsored by <a href="https://hackclub.com/hcb" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">HCB</a>, a project of The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN: 81-2908499). Fiscal sponsorship does not imply endorsement.</p><div class="flex gap-5"><a href="data-policy.html" class="hover:text-white">Data policy</a><a href="support.html" class="hover:text-white">Support</a></div></div></footer>
+  <footer class="site-footer"><div><p>The LevelUp Fund is fiscally sponsored by <a href="https://hackclub.com/hcb" target="_blank" rel="noopener noreferrer">HCB</a>, a project of The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN: 81-2908499). Fiscal sponsorship does not imply endorsement.</p><nav aria-label="Footer"><a href="data-policy.html">Data policy</a><a href="support.html">Support</a></nav></div></footer>
 </body>
 </html>

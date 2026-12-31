@@ -1,0 +1,96 @@
+/* Shared look for the simpler pages: support, privacy, data policy and password reset.
+   Colours match index.html. Every colour is a token, so light and dark stay in step. */
+:root {
+  color-scheme: dark;
+  --page: #0B1120; --surface: #131D30; --text: #F1F4F9; --muted: #A8B4C7; --muted-strong: #C9D2E0;
+  --gold: #F5C85C; --on-gold: #101C35; --accent: #F5C85C; --brand-dot: #F5C85C;
+  --line: #2A3850; --line-2: #3A4C6B; --fill-hover: #1B2940; --nav-bg: rgba(11,17,32,.92);
+  --field-bg: #0D1527; --field-border: #607089;
+  --error-bg: #3A1620; --error-text: #FECACA;
+  --card-shadow: inset 0 1px 0 rgba(241,244,249,.04);
+  --tone-blue: linear-gradient(160deg, #1E2D4D 0%, #162340 55%, #111B33 100%);
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #F8F7F2; --surface: #FFFFFF; --text: #101C35; --muted: #596579; --muted-strong: #3E4A60;
+  --accent: #7D5C0C; --brand-dot: #8A6410;
+  --line: #E2E5EA; --line-2: #C9CED6; --fill-hover: #F0F1EB; --nav-bg: rgba(248,247,242,.94);
+  --field-bg: #FFFFFF; --field-border: #8590A2;
+  --error-bg: #FEF2F2; --error-text: #B91C1C;
+  --card-shadow: 0 1px 2px rgba(16,28,53,.05), 0 30px 60px -36px rgba(16,28,53,.3);
+  --tone-blue: linear-gradient(160deg, #BFD0FF 0%, #D6E2FF 55%, #E7EEFF 100%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 6.5rem; -webkit-tap-highlight-color: rgba(245,200,92,.18); }
+body { margin: 0; background: var(--page); color: var(--text); font-family: "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a, button { touch-action: manipulation; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: fixed; top: .75rem; left: .75rem; z-index: 100; translate: 0 -300%; border-radius: .75rem; background: var(--gold); color: var(--on-gold); padding: .75rem 1rem; font-size: .9rem; font-weight: 600; }
+.skip:focus { translate: 0 0; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 40; padding: .75rem 1rem 0; }
+.site-header > nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 76rem; margin: 0 auto; padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--nav-bg); box-shadow: 0 12px 28px -22px rgba(16,28,53,.5); }
+.brand { display: flex; align-items: center; gap: .625rem; font-weight: 600; white-space: nowrap; }
+.brand-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: .7rem; background: var(--gold); color: var(--on-gold); box-shadow: 0 1px 2px rgba(16,28,53,.25); }
+.wordmark { font-family: var(--font-display); font-optical-sizing: auto; font-size: 1.22rem; letter-spacing: -.01em; line-height: 1; }
+.brand-dot { color: var(--brand-dot); }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: .75rem; padding: .625rem 1.25rem; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; transition: background-color .15s ease, filter .15s ease, scale .15s ease; }
+.btn:active { scale: .97; }
+.btn:disabled { cursor: not-allowed; opacity: .6; }
+.btn-gold { background: var(--gold); color: var(--on-gold); box-shadow: 0 1px 2px rgba(16,28,53,.25); }
+.btn-line { border-color: var(--line-2); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn-gold:hover { filter: brightness(1.06); } .btn-line:hover { background: var(--fill-hover); } }
+
+/* Title band: runs up behind the floating header, like the apply page */
+.band { margin-top: -4.6rem; padding-top: 4.6rem; background: var(--tone-blue); }
+/* Support: golden ratio split, blue fills the top 38% and the page colour the other 62%. */
+main.band { background: var(--tone-blue) top / 100% 38.2% no-repeat; }
+.band .eyebrow, .band .lede, .band .meta { color: var(--muted-strong); }
+.eyebrow { font-size: .875rem; font-weight: 500; color: var(--muted); }
+.title { margin-top: 1rem; font-family: var(--font-display); font-optical-sizing: auto; font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.08; }
+.lede { margin-top: 1.25rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.75; }
+.meta { margin-top: 1rem; font-size: .875rem; }
+
+/* Forms and dialogs */
+.panel { border: 1px solid var(--line); border-radius: 1.5rem; background: var(--surface); box-shadow: var(--card-shadow); }
+.field { border: 1px solid var(--field-border); border-radius: .8rem; background: var(--field-bg); color: var(--text); font: inherit; }
+.field:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { color: var(--muted); }
+.body-copy { color: var(--muted-strong); }
+.link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.error-box { border-radius: .75rem; background: var(--error-bg); color: var(--error-text); }
+input[type="checkbox"] { accent-color: var(--accent); }
+dialog { color: var(--text); overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(6,10,20,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* Policy text */
+.policy h2 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.policy > h2:first-child { margin-top: 0; }
+.policy h3 { margin-top: 1.5rem; font-weight: 700; }
+.policy p, .policy li, .policy td { color: var(--muted-strong); line-height: 1.8; }
+.policy p { margin-top: .75rem; }
+.policy ul { margin-top: .75rem; list-style: disc; padding-left: 1.4rem; }
+.policy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.policy table { margin-top: 1rem; width: 100%; border-collapse: collapse; }
+.policy th, .policy td { border: 1px solid var(--line-2); padding: .8rem; text-align: left; vertical-align: top; }
+.policy th { font-size: .85rem; }
+.table-wrap { overflow-x: auto; }
+
+/* The footer stays navy in both themes, as on the home page. */
+.site-footer { color-scheme: dark; --accent: #F5C85C; background: #101C35; color: #A8B4C7; padding: 3rem 1.5rem; font-size: .875rem; line-height: 1.6; }
+.site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; max-width: 76rem; margin: 0 auto; }
+.site-footer p { max-width: 42rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.site-footer nav a { padding-block: .25rem; }
+.site-footer p a { text-decoration: underline; }
+.site-footer a { transition: color .15s ease; }
+.site-footer a:hover { color: #FFFFFF; }
+
+@media (max-width: 359px) { .site-header { padding-inline: .5rem; } .site-header > nav { padding-left: .75rem; } .wordmark { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } *, *::before, *::after { transition-duration: .01ms !important; } }

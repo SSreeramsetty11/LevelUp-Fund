@@ -1,16 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light dark" />
 
   <title>Apply for a Grant | The LevelUp Fund</title>
   <meta name="description" content="Apply for a LevelUp Fund grant that covers certification and credential fees for eligible students.">
-  <meta name="theme-color" content="#0B1120">
+  <meta name="theme-color" content="#F8F7F2">
+  <script>
+    /* Light by default; follow the visitor's system colour scheme and keep the browser bar colour in step. */
+    (function () {
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      function apply() {
+        var dark = !!(mq && mq.matches), root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.classList.toggle('dark', dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+      }
+      apply();
+      if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+    })();
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Apply for a Grant | The LevelUp Fund">
   <meta property="og:description" content="Apply for a LevelUp Fund grant that covers certification and credential fees for eligible students.">
@@ -316,7 +331,7 @@
     .nav-apply { border-radius: 999px; }
 
     /* Frosted pills, chips and round buttons */
-    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme {
+    .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next {
       background: var(--glass-bg-2); -webkit-backdrop-filter: var(--glass-blur-sm); backdrop-filter: var(--glass-blur-sm);
       border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 20px -14px rgba(0,0,0,.4);
     }
@@ -325,7 +340,7 @@
     .chip { background: #131D30; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 14px 30px -8px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18); }
 
     /* Glossy gold "gel" buttons */
-    .pill-brand, .brand-mark, .temp-theme button[aria-pressed="true"] { background: var(--gold-grad); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 8px 22px -10px rgba(190,140,30,.8), 0 0 0 1px rgba(16,28,53,.08); }
+    .pill-brand, .brand-mark { background: var(--gold-grad); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 8px 22px -10px rgba(190,140,30,.8), 0 0 0 1px rgba(16,28,53,.08); }
     #apply button[type=submit] { background: var(--gold-grad) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(120,80,0,.3), 0 10px 24px -12px rgba(190,140,30,.9), 0 0 0 1px rgba(16,28,53,.08); }
 
     .footer-band { background: radial-gradient(34rem 18rem at 90% 0%, rgba(245,200,92,.2), transparent 65%), linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25); }
@@ -423,25 +438,19 @@
     @media (prefers-reduced-motion: reduce) { dialog { scale: 1; filter: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
     /* Higher contrast: near-solid surfaces with a defined border. */
     @media (prefers-contrast: more) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted) !important; }
       .ambient { display: none; }
       .card p, .rule p, .process-row p, .faq details p, .lede { color: var(--text); }
     }
 
     @media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
     @media (prefers-reduced-transparency: reduce) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card, .chip { background: var(--card-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
       .ambient { display: none; }
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .temp-theme, .sponsor-card { background: var(--card-bg) !important; }
+      .card, .mission-art, .trust-grid, .faq details, #grant-form, .site-header > nav, .eyebrow, .eg .tag, .pill-line, .menu-btn, .theme-toggle, #sponsors-prev, #sponsors-next, .sponsor-card { background: var(--card-bg) !important; }
     }
-
-    /* TEMP-THEME-TOGGLE */
-    .temp-theme { position: fixed; right: 1rem; bottom: 1rem; z-index: 55; display: flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--header-bg-2); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
-    .temp-theme button { min-height: 2.5rem; min-width: 4rem; padding: 0 1rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--muted); transition: background-color .15s ease, color .15s ease, scale .15s ease; }
-    .temp-theme button:active { scale: .96; }
-    .temp-theme button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 
     /* ---------- Typography: Newsreader (display) + Public Sans (body) ---------- */
     .display, .section h2, .hero h1, footer .footer-cta, #apply h2, #sponsors h2, .process-row h3, .mobile-menu a, .process-row .num { font-family: var(--font-display); font-optical-sizing: auto; }
@@ -473,7 +482,7 @@
     #apply::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--apply-bg); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6rem, #000 calc(100% - 8rem), transparent); mask-image: linear-gradient(to bottom, transparent, #000 6rem, #000 calc(100% - 8rem), transparent); }
     footer { position: relative; isolation: isolate; background: none; border-top: 0; }
     footer::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--footer-bg); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3.5rem); mask-image: linear-gradient(to bottom, transparent, #000 3.5rem); }
-    html[data-theme="light"] footer::before { -webkit-mask-image: none; mask-image: none; border-radius: 2rem 2rem 0 0; }
+    footer::before { -webkit-mask-image: none; mask-image: none; }
     html { scroll-padding-top: 6.5rem; -webkit-tap-highlight-color: rgba(245,200,92,.18); }
     a, button, summary, label, input, select, textarea { touch-action: manipulation; }
     dialog { overscroll-behavior: contain; }
@@ -512,6 +521,19 @@
     /* Plain text where there were capsules. */
     .eg { color: var(--muted); font-size: .875rem; }
 
+    /* ---------- Alternating tones: the page is never one flat colour; light leans white, dark leans navy ---------- */
+    :root { --tone-blue: linear-gradient(160deg, #1E2D4D 0%, #162340 55%, #111B33 100%); }
+    html[data-theme="light"] { --tone-blue: linear-gradient(160deg, #BFD0FF 0%, #D6E2FF 55%, #E7EEFF 100%); }
+    /* The blue runs up behind the floating menu bar, as on the support and policy pages. */
+    /* Golden ratio split: blue fills the top 38%, the page colour the other 62%. */
+    main { padding-top: 4.6rem; margin-top: -4.6rem; background: var(--tone-blue) top / 100% 38.2% no-repeat; }
+    #apply { background: none; }
+    #apply::before { display: none; }
+    /* Secondary text and links are darker on the light blue band so they stay easy to read. */
+    html[data-theme="light"] #apply { --muted: #3E4A60; --accent: #654A08; }
+    /* The menu bar is nearly solid, so text scrolling underneath never shows through it. */
+    .site-header > nav, .site-header.is-scrolled > nav { background: var(--header-bg-2); }
+    .site-header > nav::before { display: none; }
 </style>
   <script>
     // Hide animated blocks before first paint so Motion can fade them in without a flash.
@@ -522,7 +544,7 @@
     }
   </script>
 </head>
-<body class="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+<body class="antialiased">
   
   <a href="#main" class="skip-link">Skip to content</a>
 
@@ -598,7 +620,7 @@
                 class="field w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
 
-              <p id="full-name-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="full-name-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div>
@@ -616,7 +638,7 @@
                 class="field w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
 
-              <p id="email-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="email-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div>
@@ -634,7 +656,7 @@
                 class="field w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
 
-              <p id="exam-name-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="exam-name-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div>
@@ -654,14 +676,14 @@
                 class="field w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-950"
               />
               <p class="mt-2 text-xs text-slate-400">Your score must be between 85% and 100%.</p>
-              <p id="practice-score-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="practice-score-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div>
               <label for="practice-score-screenshot" class="mb-2 block text-sm font-semibold">Practice Test Score Screenshot</label>
-              <input id="practice-score-screenshot" name="practice-score-screenshot" type="file" accept="image/png,image/jpeg,image/webp" required class="block w-full text-sm text-slate-300 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-300 file:px-4 file:py-2 file:font-semibold file:text-slate-950" />
+              <input id="practice-score-screenshot" name="practice-score-screenshot" type="file" accept="image/png,image/jpeg,image/webp" required class="block w-full text-sm text-slate-600 dark:text-slate-300 file:mr-4 file:rounded-lg file:border-0 file:bg-amber-300 file:px-4 file:py-2 file:font-semibold file:text-slate-950" />
               <p class="mt-2 text-xs leading-5 text-slate-400">PNG, JPG, or WebP; maximum 500 KB. Crop the image to show the score and exam name, and remove unrelated personal details.</p>
-              <p id="practice-score-screenshot-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="practice-score-screenshot-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div>
@@ -669,7 +691,7 @@
               <textarea id="career-impact" name="career-impact" rows="5" maxlength="2000" required placeholder="Share a short answer about your goals and how this certification will help." class="field w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-950"></textarea>
               <p id="career-impact-count" class="mt-2 text-xs text-slate-400" aria-live="polite">0 / 200 words</p>
               <div class="essay-meter" aria-hidden="true"><i id="career-impact-meter-fill"></i></div>
-              <p id="career-impact-error" class="mt-1 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="career-impact-error" class="mt-1 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div aria-hidden="true" class="absolute -left-[10000px] h-px w-px overflow-hidden">
@@ -691,11 +713,11 @@
                 </label>
               </div>
 
-              <p id="financial-need-error" class="mt-2 hidden text-sm text-red-600 dark:text-red-400"></p>
+              <p id="financial-need-error" class="mt-2 hidden text-sm text-red-700 dark:text-red-400"></p>
             </div>
 
             <div id="application-turnstile" hidden></div>
-            <p id="application-turnstile-status" class="text-sm text-slate-500" role="status" aria-live="polite"></p>
+            <p id="application-turnstile-status" class="text-sm text-slate-400" role="status" aria-live="polite"></p>
           </div>
 
           <button
