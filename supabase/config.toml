@@ -7,3 +7,8 @@ verify_jwt = false
 # Public visitors are not signed in. This endpoint verifies Turnstile, exact
 # origin, server-side validation, idempotency and rate limits itself.
 verify_jwt = false
+
+[functions.send-admin-email]
+# Administrators only. The function checks the caller's access token against the
+# admin allowlist itself before it reads a record or sends anything.
+verify_jwt = false
