@@ -1,3 +1,5 @@
+export const REPLY_PLACEHOLDER = "[Write your response here]";
+
 function text(value) {
   return value == null ? "" : String(value).trim();
 }
@@ -40,7 +42,7 @@ export function createSupportReplyDraft(request) {
     body:
       `Hi ${name},\n\n` +
       "Thank you for contacting The LevelUp Fund.\n\n" +
-      "[Write your response here]\n\n" +
+      `${REPLY_PLACEHOLDER}\n\n` +
       "Best,\nThe LevelUp Fund"
   };
 }
