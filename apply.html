@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-hDitm5aEwYoKRXT27TeIYYyMddBPhBEOne1GfoFVxOE=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-z2s6kxCjAiOHMtassUz9KTd7N+QkAlYqON8ddOrgyDw=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
 
   <title>Apply for a Grant | The LevelUp Fund</title>
   <meta name="description" content="Apply for a LevelUp Fund grant that covers certification and credential fees for eligible students.">
-  <meta name="theme-color" content="#F8F7F2">
+  <meta name="theme-color" content="#F7FAFC">
   <script>
     /* Light by default; follow the visitor's system colour scheme and keep the browser bar colour in step. */
     (function () {
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
         root.classList.toggle('dark', dark);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#040A14' : '#F8F7F2');
+        if (meta) meta.setAttribute('content', dark ? '#040A14' : '#F7FAFC');
       }
       apply();
       if (mq && mq.addEventListener) mq.addEventListener('change', apply);
@@ -90,8 +90,8 @@
     }
     html[data-theme="light"] {
       color-scheme: light;
-      /* Light: page #F8F7F2, cards #FFFFFF, hover #F0F1EB, text #101C35, secondary #596579, borders #E2E5EA, links #7D5C0C */
-      --page: #F8F7F2; --bg-2: #F0F1EB; --surface: #FFFFFF; --surface-2: #F0F1EB;
+      /* Final light and dark colours are in assets/palette.css */
+      --page: #F7FAFC; --bg-2: #F0F1EB; --surface: #FFFFFF; --surface-2: #F0F1EB;
       --text: #101C35; --muted: #596579; --muted-strong: #3E4A60; --faint: #66728A;
       --accent: #7D5C0C; --link: #7D5C0C;
       --line: #E2E5EA; --line-2: #C9CED6;
@@ -288,7 +288,7 @@
     html[data-theme="light"] .theme-toggle .i-moon { display: inline; }
     .stair-step { stroke: var(--step-stroke); } .stair-label text, .stair-label { fill: var(--stair-label); } .stair-line { stroke: var(--stair-line); }
     .stair-label text[fill] { fill: #101C35; }
-    html[data-theme="light"] .faq summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237D5C0C' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+    html[data-theme="light"] .faq summary::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A4A17' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
     html[data-theme] .text-slate-400 { color: var(--muted); }
     html[data-theme] :is(.text-blue-400, .text-blue-600, .text-blue-700, .dark\:text-blue-400) { color: var(--link); }
     html[data-theme] .bg-blue-600 { background: var(--gold); color: var(--on-gold); }
@@ -408,7 +408,7 @@
     .faq details[open]::details-content { block-size: auto; opacity: 1; }
     /* Form: a quiet tick on each field that checks out, and a meter that fills as the essay grows */
     #grant-form .field[data-valid="true"]:not(textarea):not([type="number"]) { padding-right: 2.75rem; background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C85C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
-    html[data-theme="light"] #grant-form .field[data-valid="true"]:not(textarea):not([type="number"]) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237D5C0C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+    html[data-theme="light"] #grant-form .field[data-valid="true"]:not(textarea):not([type="number"]) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A4A17' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
     .essay-meter { height: 4px; margin-top: .5rem; border-radius: 99px; background: var(--line); overflow: hidden; }
     .essay-meter i { display: block; height: 100%; border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0); background: var(--gold); transition: transform .25s var(--ease-out), background-color .2s ease; }
     .essay-meter i[data-level="near"] { background: #E8A13A; }
@@ -543,7 +543,7 @@
       setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove("js-motion"); }, 4000);
     }
   </script>
-  <link rel="stylesheet" href="assets/night.css">
+  <link rel="stylesheet" href="assets/palette.css">
 </head>
 <body class="antialiased">
   
