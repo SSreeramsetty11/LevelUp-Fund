@@ -214,6 +214,61 @@ export async function insertSupportRequest({ row, config, fetchImpl }) {
   if (!response.ok) throw new Error("Support insert failed");
 }
 
+// Automatic emails are optional: without RESEND_API_KEY nothing is sent. They
+// contain no visitor-supplied text, so this form cannot be used to send someone
+// else's words to a stranger, and no applicant details leave in team alerts.
+const RESEND_EMAILS_URL = "https://api.resend.com/emails";
+const EMAIL_FROM = "The LevelUp Fund <hello@contact.levelupfund.us>";
+const EMAIL_CONTACT = "hello@contact.levelupfund.us";
+const EMAIL_ATTEMPTS = 3;
+
+async function sendTemplate({ apiKey, to, template, variables, idempotencyKey, fetchImpl, wait }) {
+  for (let attempt = 1; attempt <= EMAIL_ATTEMPTS; attempt += 1) {
+    let status = 0;
+    try {
+      const response = await fetchWithTimeout(fetchImpl, RESEND_EMAILS_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyKey,
+        },
+        body: JSON.stringify({
+          from: EMAIL_FROM,
+          to: [to],
+          reply_to: EMAIL_CONTACT,
+          template: { id: template, ...(variables ? { variables } : {}) },
+        }),
+      });
+      if (response.ok) return true;
+      status = response.status;
+    } catch { /* Network errors and timeouts are retried below. */ }
+    const retryable = status === 0 || status === 429 || status >= 500;
+    if (!retryable || attempt === EMAIL_ATTEMPTS) {
+      // Never log the recipient or the response body.
+      console.error(`Email "${template}" was not sent (status ${status}).`);
+      return false;
+    }
+    await wait(1_000 * attempt);
+  }
+  return false;
+}
+
+/** Send the receipt and the team alert. Never throws: the record is already saved. */
+export async function sendNotifications({ email, submissionKey, getEnv, fetchImpl, wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
+  const apiKey = getEnv("RESEND_API_KEY") || "";
+  if (!apiKey) return;
+  const alertTo = getEnv("TEAM_ALERT_EMAIL") || EMAIL_CONTACT;
+  await sendTemplate({ apiKey, to: email, template: "support-received", idempotencyKey: `support-received/${submissionKey}`, fetchImpl, wait });
+  await sendTemplate({ apiKey, to: alertTo, template: "team-alert", variables: { KIND: "support request" }, idempotencyKey: `team-alert/${submissionKey}`, fetchImpl, wait });
+}
+
+// Let the visitor's response return first; the platform keeps the work alive.
+function runInBackground(task) {
+  const settled = task.catch(() => console.error("Automatic emails failed."));
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(settled);
+}
+
 async function readBodyWithLimit(request, maximumBytes) {
   if (!request.body) return "";
   const reader = request.body.getReader();
@@ -247,6 +302,8 @@ export function createHandler(options = {}) {
   const verifyCaptcha = options.verifyTurnstile || verifyTurnstile;
   const takeSlot = options.takeRateLimitSlot || takeRateLimitSlot;
   const insert = options.insertSupportRequest || insertSupportRequest;
+  const notify = options.sendNotifications || sendNotifications;
+  const background = options.runInBackground || runInBackground;
 
   return async function handleRequest(request) {
     const origin = request.headers.get("origin") || "";
@@ -305,6 +362,7 @@ export function createHandler(options = {}) {
 
     try { await insert({ row: validated.row, config, fetchImpl }); }
     catch { return jsonResponse(503, "service_unavailable", "The support request could not be saved.", origin); }
+    background(notify({ email: validated.normalizedEmail, submissionKey: validated.submissionKey, getEnv, fetchImpl }));
     return jsonResponse(200, "", "Support request received.", origin);
   };
 }
