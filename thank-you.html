@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-/p2fj4uvR/UT9EDAscniSbwtqPl4imWaDLTyQfTcyA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+  <title>Thank You for Donating | The LevelUp Fund</title><meta name="description" content="Thank you for supporting The LevelUp Fund."><meta name="theme-color" content="#F8F7F2"><meta property="og:type" content="website"><meta property="og:title" content="Thank You for Donating | The LevelUp Fund"><meta property="og:description" content="Thank you for supporting The LevelUp Fund."><meta name="robots" content="noindex">
+  <script src="src/clean-url.js"></script>
+  <script>
+    /* Light by default; follow the visitor's system colour scheme and keep the browser bar colour in step. */
+    (function () {
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      function apply() {
+        var dark = !!(mq && mq.matches), root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.classList.toggle('dark', dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+      }
+      apply();
+      if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5C85C'/%3E%3Cpath d='m10 17 6-6 6 6M10 23l6-6 6 6' fill='none' stroke='%23101C35' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Public Sans","system-ui","sans-serif"]}}}};</script>
+  <link rel="stylesheet" href="assets/fonts/current-design.css">
+  <link rel="stylesheet" href="assets/site-pages.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header"><nav aria-label="Main navigation"><a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m6 13 6-6 6 6"/><path d="m6 19 6-6 6 6"/></svg></span><span class="wordmark">The LevelUp Fund<span class="brand-dot">.</span></span></a><a href="index.html" class="btn btn-line">Home</a></nav></header>
+  <main id="main" tabindex="-1" class="band">
+    <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+      <p class="eyebrow">Donation</p>
+      <h1 class="title">Thank you for your support.</h1>
+      <p class="lede body-copy">Your donation helps students get certified when the fee would have stood in their way.</p>
+      <div class="panel mt-10 p-6 sm:p-9">
+        <h2 class="text-xl font-semibold">What happens next</h2>
+        <ul class="body-copy mt-4 list-disc space-y-3 pl-5 leading-7">
+          <li>HCB, our fiscal sponsor, will email your receipt. If you can't find it, check your spam folder.</li>
+          <li>We use donations to help cover certification and exam fees for eligible students. We pay the provider directly.</li>
+          <li>Questions about your donation? Email <a class="link" href="mailto:hello@contact.levelupfund.us">hello@contact.levelupfund.us</a>.</li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="index.html" class="btn btn-gold">Back to the home page</a><a href="team.html" class="btn btn-line">Meet the team</a></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div><p>The LevelUp Fund is fiscally sponsored by <a href="https://hackclub.com/hcb" target="_blank" rel="noopener noreferrer">HCB</a>, a project of The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN: 81-2908499). Fiscal sponsorship does not imply endorsement.</p><nav aria-label="Footer"><a href="https://hcb.hackclub.com/donations/start/levelup-fund" target="_blank" rel="noopener noreferrer">Donate</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="mailto:hello@contact.levelupfund.us">hello@contact.levelupfund.us</a></nav></div></footer>
+</body>
+</html>
