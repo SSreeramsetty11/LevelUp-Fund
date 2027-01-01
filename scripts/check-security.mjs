@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // GitHub Pages cannot add custom HTTP headers. Its CSP is therefore delivered
 // by a meta tag; only inline scripts whose hashes appear here may execute.
-const pages = ['index.html', 'apply.html', 'team.html', 'support.html', 'privacy.html', 'data-policy.html', 'reset-password.html'];
+const pages = ['index.html', 'apply.html', 'team.html', 'support.html', 'privacy.html', 'data-policy.html', 'reset-password.html', 'thank-you.html'];
 const write = process.argv.includes('--update');
 const config = JSON.parse(readFileSync('package.json', 'utf8'));
 const supabase = config.dependencies['@supabase/supabase-js'];
