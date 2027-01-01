@@ -1,0 +1,57 @@
+/* Dark mode palette: a near-black night sky, deep ocean blue, gold moonlight and a
+   copper glow. Loaded after each page's own styles. Every rule needs dark mode, so
+   light mode is never affected. */
+html:not([data-theme="light"]) {
+  /* Sky */
+  --page: #040A14; --bg-2: #061223; --surface: #0A1B2E; --surface-2: #0F2A42;
+  --card-bg: #0A1B2E; --form-bg: #0A1B2E; --photo-bg: #0F2A42;
+  --header-bg: rgba(4,10,20,.8); --header-bg-2: rgba(4,10,20,.92); --nav-bg: rgba(4,10,20,.92);
+  --fill-hover: #0F2A42; --alt-bg: rgba(6,18,35,.5);
+  /* Ocean */
+  --tone-blue: linear-gradient(160deg, #0C4263 0%, #063554 45%, #051F39 100%);
+  --footer-bg: #051F39;
+  --line: #17364F; --line-2: #2A5270;
+  --field-bg: #06121F; --field-border: #567A94; --field-border-hover: #7397B0; --placeholder: #8399AC;
+  /* Starlight */
+  --text: #F3F6FA; --muted: #A9BACB; --muted-strong: #CBD7E3; --faint: #90A4B7; --nav: #A9BACB;
+  /* Moonlight, then copper at the edge of the glow */
+  --gold: #FCCB68; --on-gold: #14181F; --accent: #FCCB68; --link: #FCCB68;
+  --dot: #FBB36B; --brand-dot: #FBB36B; --gold-stroke: #FCCB68;
+  --gold-grad: linear-gradient(180deg, #FEE68E 0%, #FCCB68 50%, #FBB36B 100%);
+  --grad: linear-gradient(100deg, #FEF19B 0%, #FBB36B 100%);
+  --tile-bg: rgba(251,179,107,.12); --tile-ring: rgba(251,179,107,.3); --focus-glow: rgba(252,203,104,.2);
+  /* Glass */
+  --glass-bg: rgba(10,27,46,.55); --glass-bg-2: rgba(10,27,46,.4); --glass-strong: rgba(10,27,46,.74);
+}
+html:not([data-theme="light"]) :is(.hero-visual, footer) {
+  --text: #F3F6FA; --muted: #A9BACB; --muted-strong: #CBD7E3; --faint: #90A4B7;
+  --accent: #FCCB68; --link: #FCCB68; --dot: #FBB36B; --brand-dot: #FBB36B;
+  --line: #1D4561; --line-2: #2F5F80;
+}
+html:not([data-theme="light"]) footer { background-color: #051F39 !important; }
+html:not([data-theme="light"]) .tone-blue { --card-bg: #04182B; --line: #1E5375; --muted: #B6C7D6; }
+html:not([data-theme="light"]) .page-hero { --muted: #CBD7E3; }
+html:not([data-theme="light"]) .chip { background: #0A1B2E; }
+
+/* The moon behind the certificate, and the ocean along the bottom of the hero. */
+html:not([data-theme="light"]) .hero {
+  background:
+    linear-gradient(to top, var(--page), transparent 7rem),
+    radial-gradient(36rem 22rem at 76% 48%, rgba(255,214,120,.66) 0%, rgba(255,184,92,.5) 46%, rgba(240,130,60,.2) 70%, rgba(150,80,50,.07) 86%, transparent 100%),
+    radial-gradient(70rem 15rem at 62% 90%, rgba(12,66,99,.85), transparent 100%);
+}
+@media (max-width: 1023px) {
+  html:not([data-theme="light"]) .hero {
+    background:
+      linear-gradient(to top, var(--page), transparent 5rem),
+      radial-gradient(21rem 17rem at 50% 76%, rgba(255,214,120,.56) 0%, rgba(255,184,92,.4) 46%, rgba(240,130,60,.16) 70%, transparent 100%),
+      radial-gradient(44rem 9rem at 50% 94%, rgba(12,66,99,.8), transparent 100%);
+  }
+}
+
+/* Admin dashboard and its windows */
+html.dark .dark\:bg-slate-900 { background-color: #0A1B2E; }
+html.dark .dark\:bg-slate-950 { background-color: #040A14; }
+html.dark :is(.dark\:border-slate-800, .dark\:border-slate-700) { border-color: #2A5270; }
+html[data-theme="dark"] .bg-blue-600:hover { background: #FEDD86; }
+html:not([data-theme="light"]) input[type="file"]::file-selector-button { background-color: #FCCB68; }

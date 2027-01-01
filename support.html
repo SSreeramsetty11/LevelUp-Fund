@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth" data-theme="light">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-/p2fj4uvR/UT9EDAscniSbwtqPl4imWaDLTyQfTcyA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-hDitm5aEwYoKRXT27TeIYYyMddBPhBEOne1GfoFVxOE=' 'sha256-/p2fj4uvR/UT9EDAscniSbwtqPl4imWaDLTyQfTcyA4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
@@ -23,7 +23,7 @@
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
         root.classList.toggle('dark', dark);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+        if (meta) meta.setAttribute('content', dark ? '#040A14' : '#F8F7F2');
       }
       apply();
       if (mq && mq.addEventListener) mq.addEventListener('change', apply);
@@ -34,6 +34,7 @@
   <script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Public Sans","system-ui","sans-serif"]}}}};</script>
   <link rel="stylesheet" href="assets/fonts/current-design.css">
   <link rel="stylesheet" href="assets/site-pages.css">
+  <link rel="stylesheet" href="assets/night.css">
 </head>
 <body class="antialiased">
   <a href="#main" class="skip">Skip to content</a>

@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-4m8YCSomVGfnKolQ+AVA2dvHTH8eIOe4suhpVcgXxnA=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-Z5bHE4wJD5suSiLT2uS8xxLfqe/jVld4DAWZ9d1rJbM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://challenges.cloudflare.com 'sha256-hDitm5aEwYoKRXT27TeIYYyMddBPhBEOne1GfoFVxOE=' 'sha256-PGYmwI/JasHH3L2zhBNJhVmuUk4qVIBI4y3n14P3arc=' 'sha256-WvdB5ywXRXwvKrSWak+XapVV2OS+Vkwh9PF5cU4rNI0=' 'sha256-40B1WVu0u/MZd5e3TcTK4OqtrWEmkfSHp+2IaQSf9Eg=' 'sha256-aZVngczVXwXkmU5LtUYDvgy9ABWCC65qF/bMzi4eEGQ=' 'sha256-Z5bHE4wJD5suSiLT2uS8xxLfqe/jVld4DAWZ9d1rJbM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://waxwxtsgkarisigrfncp.supabase.co wss://waxwxtsgkarisigrfncp.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +20,7 @@
         root.setAttribute('data-theme', dark ? 'dark' : 'light');
         root.classList.toggle('dark', dark);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#0B1120' : '#F8F7F2');
+        if (meta) meta.setAttribute('content', dark ? '#040A14' : '#F8F7F2');
       }
       apply();
       if (mq && mq.addEventListener) mq.addEventListener('change', apply);
@@ -582,6 +582,7 @@
       setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove("js-motion"); }, 4000);
     }
   </script>
+  <link rel="stylesheet" href="assets/night.css">
 </head>
 
 <body class="antialiased">
